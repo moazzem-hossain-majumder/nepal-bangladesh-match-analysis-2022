@@ -1,0 +1,32 @@
+page(4,'Players, limitations and sources')
+y=section(m,45,'V.  PLAYER INVOLVEMENT PER 90 MINUTES  (Q5)',full)
+y=par(m,y+2,'Each cell gives the count followed by the rate per 90 minutes. A includes the passer and identified target, B the fouler and player fouled, and C the thrower and identified target. Each player counts once per event within a task. Zero means no identified involvement. Minutes follow the reported changes [3], with 45 minutes for each half-time replacement and no added time.',full,9.7,11.6,TA_JUSTIFY)
+def playerTable(x,team,title):
+ rows=[['Player','Min','A  /  90','B  /  90','C  /  90']]
+ for r in data['players']:
+  if r['team']!=team:continue
+  def cell(k):return f"{r[k]} / {r[k+'/90']:.2f}" if r[k] else "0 / 0.00"
+  rows.append([r['name'],r['minutes_played'],cell('A'),cell('B'),cell('C')])
+ return table(x,y,title,rows,[91,22,44,44,44],14.8,8.85)
+a=playerTable(x1,'BD','TABLE VII.  BANGLADESH')
+b=playerTable(x2,'OPP','TABLE VIII.  NEPAL')
+b=par(x2,b,'Rate = identified count × 90 ÷ minutes played. Each team totals 990 player-minutes across all participants.',size=9.1,ld=10.8,align=TA_LEFT,colour=slate)
+a=sub(x1,a+3,'A. Who stood out?')
+a=par(x1,a,'Rahmat Mia recorded 11.00 throw-ins per 90 against Dinesh Rajbanshi’s 7.00 and Rimon Hossain’s 6.00. Bangladesh kept five of Mia’s 11 throws. Five of his six Task A deliveries were throws into the box, so his high entry count largely reflects his restart role.')
+a=par(x1,a,'Rakib recorded 4.00 entry involvements per 90, including both observed Bangladesh successes. Bista had 3.00, including two goals. Magar drew 3.21 fouls per 90 against Bista’s 3.00. For Bangladesh, Badsha committed 3.00 per 90 compared with Ghosh’s 2.00. Fahim’s 10.00 comes from one foul in nine minutes.')
+a=sub(x1,a,'B. How much can the tags establish?')
+a=par(x1,a,'The footage identifies 21 of 62 passers, 11 of 23 foulers and 28 of 43 throwers. This favours conspicuous restarts. Players with few identifiable touches may still have shaped an attack. Roles are estimates from the line-ups and footage [1]–[3], [7].')
+a=par(x1,a,'Bangladesh’s 2/22 and Nepal’s 2/23 observed success rates are 9.1% and 8.7%. Across every attempt, assigning all unknowns to failure or success gives ranges of 6.1–39.4% and 6.9–27.6%. Neither side has a clear advantage on this measure.')
+b=sub(x2,b+3,'C. Audit notes')
+b=par(x2,b,'T Sports begins at 04:17. Action Sports supplies the opening [1], [2]. The first-half clock stops at 45:00. After the break the returning clock lags elapsed play by about 105 seconds. Notes identify estimated times. Video timestamps preserve the order of events.')
+b=par(x2,b,'The camera cuts away for a likely Nepal throw (C37). A23 may be a shot and A41 may target a player outside the box. Excluding these three leaves 60 entries, 23 fouls and 42 throws. Both headed goals and all nine Bangladesh box throws remain. The notebook documents the eight original flags, five additions and card evidence.')
+b=section(x2,b,'REFERENCES')
+b=ref(x2,b,1,'T Sports, Nepal v Bangladesh, assigned match broadcast, 27 Sept. 2022.','https://www.youtube.com/watch?v=y6rqQDua9Oo')
+b=ref(x2,b,2,'Action Sports HD, Nepal v Bangladesh, opening and line-ups, 27 Sept. 2022.','https://www.youtube.com/watch?v=GT9g-MiCGfg')
+b=ref(x2,b,3,'11v11, Nepal v Bangladesh, 27 September 2022. Line-ups, substitutions and bookings.','https://www.11v11.com/matches/nepal-v-bangladesh-27-september-2022-376884/')
+b=ref(x2,b,4,'Dhaka Tribune, “Booters lose 3-1 to Nepal in Fifa friendly,” 27 Sept. 2022.','https://www.dhakatribune.com/sport/football/294861/booters-lose-3-1-to-nepal-in-fifa-friendly')
+b=ref(x2,b,5,'The Kathmandu Post, “Bista hat-trick gives Nepal 3-1 win over Bangladesh,” 27 Sept. 2022.','https://kathmandupost.com/football/2022/09/27/bista-hat-trick-gives-nepal-3-1-win')
+b=ref(x2,b,6,'The Himalayan Times, “Bista nets hat-trick as Nepal beat Bangladesh.”','https://thehimalayantimes.com/sports/bista-nets-hat-trick-as-nepal-beat-bangladesh')
+b=ref(x2,b,7,'Terrace Wars, Nepal vs Bangladesh, 27 September 2022. Squad numbers cross-checked against video.','https://terracewars.com/en/match/espn_654300--nepal-vs-bangladesh')
+finish(a,b)
+c.save()

@@ -1,0 +1,125 @@
+a500 DC 16 2 - l n Nepal have the ball on the near flank at 00:38.
+a500 DA 16 2 - t n Crowd at near post. First touch unclear, ball comes out to a red shirt.
+a681 DC 16 - - s y Receiver carries towards the byline.
+a718 DC 21 2 - l n Nepal clear and break.
+a718 DA 21 2 - t n Six-yard crowd. First contact unclear, Nepal clear.
+80 NB 13 13 10 t y Sliding challenge in centre circle. Booking checked against match record.
+126 DA 11 2 - c ? Early diagonal over the back line. Keeper rushes out, first contact unclear.
+136 DB 16 - 14 p n Near-side challenge as Bista turns.
+167 NA 16 4 - f n Deep restart runs through to goalkeeper.
+230 DC 20 12 - s ? Far side. Camera cuts to black around five seconds.
+233 DA 20 - - c n Delivery unclear through cut. Keeper holds when picture returns.
+334 DA 19 - - l n Forward ball over line, defender diverts out under pressure. Origin approximate.
+378 DC 21 2 - l n Cleared out beyond penalty area to Nepal.
+378 DA 21 2 - t n Contested at near post, red clearance. First touch unclear.
+385 DB 19 12 10 t n Leg contact after clearance. Referee also speaks to BD 8.
+442 NC 20 6 12 s y Return pass down far side, next throw to Nepal.
+454 NC 10 6 - s y Short combination at edge of area.
+494 DB 8 - 13 t n Second challenge outside arc. Contact unclear in traffic.
+551 NA 8 - - f n Ball runs beyond attackers near goal line.
+596 DC 15 18 - l y Forward down far side. Distance approximate.
+606 NB 18 - - t n Contact near penalty arc. Direct shot from ensuing kick excluded.
+754 NC 11 2 - l y Forward along near touchline to attacking third.
+764 DB 6 10 14 t n Two defenders close Bista beside assistant referee.
+805 NA 6 10 14 f y Bista heads in the opening goal.
+945 NC 15 - 13 s y Short to feet, Nepal circulate from far side.
+985 DC 6 2 - l n Contested aerial ball. Nepal play away near halfway.
+1124 NA 13 - 14 l ? Long diagonal into near channel. Defender and runner meet almost together.
+1141 DB 8 12 - t y Replay and booking graphic at 24:08 identify Ghosh.
+1189 NA 8 - - f ? Possible delivery. Replay obscures restart, intent and outcome unclear.
+1240 NC 6 2 - l y Throw into crowd. Red shirts still attacking at five seconds.
+1240 NA 6 2 - t ? Central aerial contest, first touch unclear.
+1276 DA 19 - 11 g y Square pass from just outside to Rakib. First touch inside before shot.
+1416 DA 20 - - c n Far-side ball caught by keeper ahead of runner.
+1449 NC 15 - 13 s ? Short along far line. Possession contested at five seconds.
+1466 NA 13 - - l ? Chase into near channel, defender slides. First touch unclear.
+1504 DC 11 2 - l y Forward throw. Receiver advances before ball goes out off Nepal.
+1558 DC 21 2 - l y Scramble yields a corner.
+1558 DA 21 2 - t ? Packed near post. First touch unclear.
+1589 DA 21 - - c n Short corner followed by cross, keeper gets a hand to it.
+1647 DC 15 18 - l y From halfway down far side. Distance approximate.
+1653 DA 25 - - c n Low ball towards near post fielded by keeper.
+1681 DC 20 18 6 s y Short to captain showing for the ball.
+1719 NC 6 2 - s n Near-side contest, Bangladesh emerge with ball.
+1752 DC 10 - - l ? Far touchline. Release time and control in duel unclear.
+1772 DA 21 - - c n Wide runner drives ball across face of goal. Deflected out.
+1809 DC 21 2 - l n Keeper claims in crowd.
+1809 DA 21 2 - t n Keeper gathers over attackers.
+1892 NC 10 - 10 s y Foul won close to touchline.
+1895 DB 10 5 10 o y Late challenge near far side. Type unclear. Badsha booking cross-checked.
+1996 NA 10 8 14 f y Bista heads in his third. No. 8 at ball in build-up. See Kathmandu Post.
+2084 DC 16 - - l y Back towards support, Bangladesh circulate.
+2130 NC 16 2 - l y Back towards defence, keeper receives next pass.
+2187 DB 24 - - o n Attacker and defender collide by goal. Free kick to Nepal, exact infringement unclear.
+2264 DA 25 - - c ? Ball across near-post runner. Shot versus cross and contact unclear.
+2332 DA 20 - - c n Far-side ball intercepted in central crowd.
+2382 NC 15 - - s n Throw after injury stoppage. Bangladesh win free kick.
+2384 NB 15 13 8 t n Replay shows contact at feet in crowded far-side duel.
+2440 DA 25 - - c n Wide right delivery gathered by keeper.
+2475 DC 16 2 - l y Cut to coach obscures release. Length and timing unclear, BD win free kick.
+2480 NB 17 - - t n Sliding challenge just outside box.
+2548 NB 20 - - o n Far-side stoppage, type unclear. Captain sets ball.
+2577 DA 20 6 - f ? Packed area, first contact unclear.
+3559 DC 10 2 - l n Near-side throw. Nepal take possession.
+3592 NA 12 - - b n Ball through middle. Defender gets across runner.
+3600 NA 5 - - c n Low ball from near side, defence clears.
+3614 DC 11 - - s y Far side by halfway. Exact release unclear.
+3632 DA 21 - - g n Ball down inside-left lane gathered by keeper.
+3678 DB 13 - 10 o n Nepal restart after midfield contest. Challenge and decision unclear.
+3743 NC 25 - 16 l y Back towards keeper from near flag. Release off screen.
+3764 NA 13 - - l n Defender shields and carries away.
+3879 DC 21 12 - l n Nepal clear, goal kick follows.
+3879 DA 21 12 - t ? First touch in group unclear.
+3912 DB 13 - - o n Midfield collision, delayed stoppage for treatment. Decision unclear.
+3991 NA 1 - - c n Byline delivery blocked at source, ball stays in play.
+3999 NA 7 - - b n Defender cuts in front of runner, scramble follows. Release near box line unclear.
+4131 NC 11 - 8 s y Throw returned to far line.
+4141 DB 12 - - t n Feet meet in midfield, immediate restart.
+4146 NA 12 - - f n Quick diagonal beyond runners, defender concedes corner.
+4183 NA 5 - - k n Keeper punches away under pressure.
+4332 DA 17 - - g n Forward ball closed down at left edge of box.
+4356 DA 18 - - b n Defender steps in front, falls while clearing.
+4366 DB 20 - - o n Two players down after near-side challenge. Nepal restart after changes, contact unclear.
+4448 DC 6 - - l y Far line towards halfway. Length approximate.
+4469 NA 5 - - c n Blocked near byline for corner.
+4493 NA 5 - - k n Near-post defence knock it out of goalmouth.
+4583 DC 25 12 - l n Nepal clear and break.
+4583 DA 25 12 - t n Headed away from central crowd. First contact partly obscured.
+4591 DB 20 - - t n Near-side counter stopped, treatment follows.
+4693 NA 18 4 - f n Deep free kick, Bangladesh win the aerial ball outside box.
+4791 NC 16 2 - l ? Down far line. Contested at five seconds.
+4832 DA 16 - - b n Keeper comes out to runner.
+4866 DC 16 - - s y Short option on far side.
+4878 DA 21 - - c ? Ball across six-yard area. Contact unclear before it goes behind.
+4918 DA 20 - - c n Early diagonal under pressure, keeper gathers.
+4944 NA 11 - - b n Keeper beats runner and puts ball out on far side.
+4984 NC 1 - - l y Deflected behind for corner.
+4984 NA 1 - - t n Deflected out by defence, first touch partly obscured.
+5024 NA 1 - - k n Defence heads clear of near post crowd.
+5040 NB 11 24 19 o y Contact by boards. Booking per match log, card timing and type of foul unclear.
+5067 DA 25 11 - c y Low header redirects cross. Replay at 84:46.8 shows change in direction.
+5128 NC 10 - - ? ? Restart during substitution cut. Release and length unclear.
+5135 NA 8 - - b n Comes through to goalkeeper.
+5259 DA 25 11 - c n Driven across goal, keeper collects.
+5320 DA 25 - - c n High cross claimed by keeper.
+5342 DA 16 - 15 b n Keeper beats runner to ball, treatment follows.
+5451 NC 15 21 - s y Short infield then return.
+5485 NA 6 - - c n Far-side ball cut out at front of box.
+5522 NA 8 - - l n Ball towards near post, defender shields.
+5524 NB 4 - - p n Attacker and defender go beyond goal line. Contact unclear, BD free kick.
+5571 DA 25 11 - c ? Driven ball across goal. First touch unclear before goal kick.
+5632 DC 15 2 - l y Thrown infield, Bangladesh move ball back.
+5713 DC 11 - - s y Restart after injury. Short back pass, release unclear.
+5758 DC 25 12 - l n Cleared to Nepal outside box.
+5758 DA 25 12 - t n Cleared from six-yard group.
+5870 NC 1 2 - l n Keeper takes possession in crowd.
+5870 NA 1 2 - t n Keeper gathers among bodies. First contact partly obscured.
+5943 DC 1 - 1 l y Back towards goalkeeper, who plays with feet.
+5996 DB 12 17 - p y Upper-body collision on break. Fahim booking per match log, exact card timing unclear.
+6086 DB 9 2 13 t n Replay shows contact at feet. Tej sits beside restart.
+6117 NA 5 - - c n Low ball to six-yard crowd, blocked and cleared.
+6125 NA 5 - - c n Byline delivery gathered by keeper.
+6209 NA 1 - - k n Cleared from near side of crowd.
+6366 DA 21 - - c n Left flank ball stopped by first defender.
+6483 DA 16 - - l n Ball ahead of striker, defence gets across. Intended depth unclear.
+

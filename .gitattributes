@@ -1,0 +1,7 @@
+# Preserve the exact notebook bytes checked against the submission ZIP.
+*.ipynb -text
+*.pdf binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.zip binary
