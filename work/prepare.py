@@ -51,19 +51,20 @@ for line in Path('coded.txt').read_text(encoding='utf8').strip().splitlines():
  if src in ['2084','4131']:a='2'
  if src=='5996':r='14'
  if src=='1141':desc='Sujal seated after tackle. Ghosh named on graphic at match time 24:08.'
- if src in ['a500','a718','378'] and code=='DA':o='?'
+ if src in ['378'] and code=='DA':o='?'
  if src=='4583' and code=='DA':o='?'
  if src in ['4984','5870'] and code=='NA':o='?'
  if src=='2475':k='?'
- if src=='5135':desc='Through ball reaches keeper. Within 10 seconds of 70:00, member checks pending.'
+ if src=='5135':desc='Through ball reaches keeper.'
  if src in ['2267','5128','4693']:desc='Check event. '+desc
- alt=src.startswith('a'); v=int(src.lstrip('a'))
+ v=int(src)
+ assert 0<=v<=2585 or 3537<=v<=6493
  h=1 if v<3000 else 2
- tau=v-467 if alt else v+257 if h==1 else v-837 if v<3665 else v-942 if v<6342 else v-944
+ tau=v+257 if h==1 else v-837 if v<3665 else v-942 if v<6342 else v-944
  est= (h==2 and v<3665) or (h==1 and tau>=2700)
  tm=clock(tau) if tau<h*2700 else str(h*45)+'+'+clock(tau-h*2700).lstrip('0').rjust(4,'0')
- seg=(1 if tau<1410 else 2) if h==1 else (3 if tau<4200 else 4)
- boundary='yes' if abs(tau-(1410 if h==1 else 4200))<=10 else 'no'
+ seg=1+sum(tau>=b for b in [1200,2400,3600,4800])
+ boundary='yes' if any(abs(tau-b)<=10 for b in [1200,2400,3600,4800]) else 'no'
  team='BD' if code[0]=='D' else 'OPP'
  task=code[1]
  who=lambda t,n:lookup[t,n] if n!='-' else ['unknown',None,None]
@@ -76,7 +77,7 @@ for line in Path('coded.txt').read_text(encoding='utf8').strip().splitlines():
  if task=='C': row+=an+rn[:2]+[dict(s='short',l='long').get(k),dict(y='yes',n='no').get(o),None]
  if a=='-' or (task=='B' and r=='-'):desc+=' ID unclear.'
  if (k=='?' or o=='?') and 'unclear' not in desc.lower():desc+=' Result unclear.'
- row.append(('AS ' if alt else 'TS ')+clock(v)+' | '+('Clock est. ' if est else '')+desc)
+ row.append('TS '+clock(v)+' | '+('Clock est. ' if est else '')+desc)
  assert len(row)==15
  D[task].append(row)
 for t,rows in D.items():

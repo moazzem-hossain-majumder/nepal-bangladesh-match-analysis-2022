@@ -1,31 +1,42 @@
-# %% md
-## Second video review
+# Faculty video review
 
-The second pass sampled both halves at 1.5-second intervals, starting with the missing opening on Action Sports HD and switching to T Sports. Selected sequences received denser checks, including HD crops, the restart after a stoppage and comparisons across feeds. The two broadcasts often use the same pictures. A replay on both feeds cannot verify the live action. The sampling may still miss quick events.
+Match time 00:00–04:17 is missing. Two box entries and three throw-ins from that interval were removed. All IDs below refer to the revised workbook. TS timestamps are elapsed video time.
 
-### Eight original flags
+## Member 1
 
-The first column preserves the IDs before additions and removals. Current IDs match the workbook. **Open** means the event remains in the primary counts under the brief’s uncertainty rule. The sensitivity table in §6 excludes those three rows. Unreadable shirts or first touches are separate from uncertain inclusion.
+Watch from video 00:00 to 15:43, then through 15:53 for the shared boundary. Record any missing plays. M1 has 22 rows across 20 plays. Member 2 keeps C7 after both reviewers check it.
 
-| Original | Current | Match clock | Decision and video evidence |
-|:---|:---|:---|:---|
-| A5, linked C4 | A5, C4 | 08:09 | **Corrected.** [Ghosh, No. 12](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=225s) throws directly into the area. The [other feed](https://www.youtube.com/watch?v=GT9g-MiCGfg&t=954s) covers the blackout. First contact remains unclear, but the keeper has the ball within five seconds. Count one long throw in both tasks. |
-| A11 | A12 | ~24:09 | **Retained.** [T Sports](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1183s) and [Action Sports](https://www.youtube.com/watch?v=GT9g-MiCGfg&t=1907s) show the wall, then replay earlier contact. At TS 19:52 the camera picks up the ball in flight. It drops among the waiting players inside the area and comes back out. This supports a delivery. Release time is estimated and first contact unclear. |
-| A22 | A23 | 42:04 | **Open.** The [near-post ball](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2263s) reaches the side netting untouched. Moved from 42:01 to the release. If a cross, it failed. It could have been a shot. |
-| A40 | A41 | 62:31 | **Open.** [Tamang’s free kick](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4690s) is headed away outside the area. The intended depth is unclear. It failed if aimed into the box. |
-| A61 | A62 | 90+2:19 | **Confirmed.** [Nepal No. 32](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=6479s) heads clear inside the area before the striker. Classified as a failed cross from the flank. |
-| B14 | Removed | 49:30 | **Excluded.** Play continues after the [collision](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3909s). After treatment the [referee drops the ball](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3976s) and a Nepal player takes consecutive touches. No clear foul award or advantage. |
-| C19 | C20 | 33:29 | **Corrected.** The [red thrower](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1748s) sends the ball back past halfway. Nepal retain possession. Reassigned from Bangladesh to Nepal. Distance estimated as long. |
-| C36 | C37 | ~69:46 | **Open.** [Bangladesh play the ball out](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5103s). Both feeds show [substitutions](https://www.youtube.com/watch?v=GT9g-MiCGfg&t=5832s) over the likely Nepal throw. Release, length and five-second possession cannot be established. |
+| Match | Video | Event IDs | Team | Zone |
+|---|---|---|---|---|
+| 05:37 | [01:20](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=75s) | B1 | Nepal | 13 |
+| 06:23 | [02:06](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=121s) | A1 | Bangladesh | 11 |
+| 06:33 | [02:16](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=131s) | B2 | Bangladesh | 16 |
+| 07:04 | [02:47](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=162s) | A2 | Nepal | 16 |
+| 08:09 | [03:52](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=227s) | A3 + C1 | Bangladesh | 20 |
+| 08:28 | [04:11](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=246s) | A4 | Nepal | 1 |
+| 09:51 | [05:34](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=329s) | A5 | Bangladesh | 19 |
+| 10:35 | [06:18](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=373s) | A6 + C2 | Bangladesh | 21 |
+| 10:42 | [06:25](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=380s) | B3 | Bangladesh | 19 |
+| 11:39 | [07:22](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=437s) | C3 | Nepal | 20 |
+| 11:51 | [07:34](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=449s) | C4 | Nepal | 10 |
+| 12:31 | [08:14](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=489s) | B4 | Bangladesh | 8 |
+| 13:28 | [09:11](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=546s) | A7 | Nepal | 8 |
+| 14:13 | [09:56](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=591s) | C5 | Bangladesh | 15 |
+| 14:23 | [10:06](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=601s) | B5 | Nepal | 18 |
+| 16:51 | [12:34](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=749s) | C6 | Nepal | 11 |
+| 17:01 | [12:44](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=759s) | B6 | Bangladesh | 6 |
+| 17:42 | [13:25](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=800s) | A8 | Nepal | 6 |
+| 19:00 | [14:43](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=878s) | B7 | Nepal | 15 |
+| 19:18 | [15:01](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=896s) | B8 | Bangladesh | 20 |
+| 20:02 | [15:45](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=940s) | C7 | Nepal | 15 |
 
-### Five additional plays
+## Decisions to check
 
-| Current | Match clock | Why the event counts |
-|:---|:---|:---|
-| A6 | 08:28 | [Magar crosses](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=247s) from zone 1. Bangladesh clear at the box line. |
-| B7 | 19:00 | [Far-side challenge](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=880s) on Rakib. The referee points in Bangladesh’s direction and Bangladesh take the free kick. |
-| B8 | 19:18 | [Aerial contest](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=897s) with arm contact. The assistant signals the direction of the restart and Nepal’s goalkeeper takes it. Exact infringement unclear. |
-| C12 | 22:05 | [Nepal throw](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1063s) towards Magar on the far side. Bangladesh recover within five seconds. |
-| B12 | 41:57 | [Holding from behind](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2257s) by Nepal No. 12. The referee signals advantage as Biplu advances. |
-
-The original 124 rows plus five additions minus one removal give **128 task rows**. The newly linked A5/C4 brings the overlap to 12, giving **116 distinct plays**. No replay is counted as a separate event.
+- [A3 and C1 at 08:09](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=225s). No. 12 throws directly into the area. A blackout hides first contact. The keeper has the ball inside five seconds.
+- [A10 around 24:09](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1183s). The live picture returns with the delivery in flight. Release time is approximate and the first touch is unclear.
+- [C17 at 33:29](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1748s). The thrower wears red. Nepal retain possession.
+- [A21 at 42:04](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2263s). Open. Shot or cross into the side netting.
+- [49:30 collision](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3909s). Excluded after a [dropped ball](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3976s).
+- [A39 at 62:31](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4690s). Open. A defender wins the header outside the box. Intended depth unclear.
+- [C34 around 69:46](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5103s). Open. Substitution cut hides the likely throw. Timing, length and retention are uncertain.
+- [A60 at 90+2:19](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=6479s). Nepal No. 32 clears inside the area.

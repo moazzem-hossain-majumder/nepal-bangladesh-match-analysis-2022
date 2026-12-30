@@ -17,11 +17,13 @@ for name,k in zip(['Players','A_BoxEntries','B_Fouls','C_ThrowIns'],['Players','
   for j,v in enumerate(expected):
    found=frame.iat[i,j]
    assert (pd.isna(found) if v==None else found==v),(k,i,j,v,found)
-assert [(k,r[0]) for k in 'ABC' for r in data[k] if 'Check event.' in r[-1]]==[('A',23),('A',41),('C',37)]
+assert [(k,r[0]) for k in 'ABC' for r in data[k] if 'Check event.' in r[-1]]==[('A',21),('A',39),('C',34)]
 assert not B.note.str.contains('TS 65:12').any()
-assert len(A[A.outcome.isna()])==17
+assert len(A[A.outcome.isna()])==15
 assert C.retained_5s.isna().sum()==3
-assert A[A.boundary=='yes'].event_id.tolist()==[49]
+assert C[C.boundary=='yes'].event_id.tolist()==[7]
+assert not A.boundary.eq('yes').any() and not B.boundary.eq('yes').any()
+assert (len(A),len(B),len(C),len(paired))==(60,23,40,10)
 with ZipFile(source) as z:
  assert z.testzip()==None
  for path in z.namelist():

@@ -4,38 +4,7 @@
 
 Keep `Group8.xlsx` beside this notebook. Run all cells in Python 3.10+ with pandas, numpy, matplotlib and IPython. The reader uses Python's standard library for XLSX data. The figures display here and save into `figures/` at print resolution. The report is a fixed snapshot. Repeat the analysis after any edits.
 
-The four AI tags refer to review intervals. They do not identify students. Coverage uses sampled video frames with closer checks of selected sequences. Quick restarts, overlapping players and cuts can lead to missed or disputed events. Use the final review table to inspect the source footage.
-# %% md
-## Second video review
-
-The second pass sampled both halves at 1.5-second intervals, starting with the missing opening on Action Sports HD and switching to T Sports. Selected sequences received denser checks, including HD crops, the restart after a stoppage and comparisons across feeds. The two broadcasts often use the same pictures. A replay on both feeds cannot verify the live action. The sampling may still miss quick events.
-
-### Eight original flags
-
-The first column preserves the IDs before additions and removals. Current IDs match the workbook. **Open** means the event remains in the primary counts under the brief’s uncertainty rule. The sensitivity table in §6 excludes those three rows. Unreadable shirts or first touches are separate from uncertain inclusion.
-
-| Original | Current | Match clock | Decision and video evidence |
-|:---|:---|:---|:---|
-| A5, linked C4 | A5, C4 | 08:09 | **Corrected.** [Ghosh, No. 12](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=225s) throws directly into the area. The [other feed](https://www.youtube.com/watch?v=GT9g-MiCGfg&t=954s) covers the blackout. First contact remains unclear, but the keeper has the ball within five seconds. Count one long throw in both tasks. |
-| A11 | A12 | ~24:09 | **Retained.** [T Sports](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1183s) and [Action Sports](https://www.youtube.com/watch?v=GT9g-MiCGfg&t=1907s) show the wall, then replay earlier contact. At TS 19:52 the camera picks up the ball in flight. It drops among the waiting players inside the area and comes back out. This supports a delivery. Release time is estimated and first contact unclear. |
-| A22 | A23 | 42:04 | **Open.** The [near-post ball](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2263s) reaches the side netting untouched. Moved from 42:01 to the release. If a cross, it failed. It could have been a shot. |
-| A40 | A41 | 62:31 | **Open.** [Tamang’s free kick](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4690s) is headed away outside the area. The intended depth is unclear. It failed if aimed into the box. |
-| A61 | A62 | 90+2:19 | **Confirmed.** [Nepal No. 32](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=6479s) heads clear inside the area before the striker. Classified as a failed cross from the flank. |
-| B14 | Removed | 49:30 | **Excluded.** Play continues after the [collision](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3909s). After treatment the [referee drops the ball](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3976s) and a Nepal player takes consecutive touches. No clear foul award or advantage. |
-| C19 | C20 | 33:29 | **Corrected.** The [red thrower](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1748s) sends the ball back past halfway. Nepal retain possession. Reassigned from Bangladesh to Nepal. Distance estimated as long. |
-| C36 | C37 | ~69:46 | **Open.** [Bangladesh play the ball out](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5103s). Both feeds show [substitutions](https://www.youtube.com/watch?v=GT9g-MiCGfg&t=5832s) over the likely Nepal throw. Release, length and five-second possession cannot be established. |
-
-### Five additional plays
-
-| Current | Match clock | Why the event counts |
-|:---|:---|:---|
-| A6 | 08:28 | [Magar crosses](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=247s) from zone 1. Bangladesh clear at the box line. |
-| B7 | 19:00 | [Far-side challenge](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=880s) on Rakib. The referee points in Bangladesh’s direction and Bangladesh take the free kick. |
-| B8 | 19:18 | [Aerial contest](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=897s) with arm contact. The assistant signals the direction of the restart and Nepal’s goalkeeper takes it. Exact infringement unclear. |
-| C12 | 22:05 | [Nepal throw](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1063s) towards Magar on the far side. Bangladesh recover within five seconds. |
-| B12 | 41:57 | [Holding from behind](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2257s) by Nepal No. 12. The referee signals advantage as Biplu advances. |
-
-The original 124 rows plus five additions minus one removal give **128 task rows**. The newly linked A5/C4 brings the overlap to 12, giving **116 distinct plays**. No replay is counted as a separate event.
+**Coverage.** The faculty video opens at match time 04:17. No events are inferred for the missing opening. The three sheets cover the available play only. Five AI labels denote proposed review intervals and do not identify students. The earlier frame review used 1.5-second sampling and closer checks of selected plays. Rapid restarts and cuts can hide events.
 
 # %% md
 ## 1. Read the combined template and check the data
@@ -112,12 +81,13 @@ for key,d in tasks.items():
         if col in d:
             choices = set(L.iloc[:,ix].dropna().astype(str))
             assert set(d[col].dropna().astype(str)) <= choices, (key,col)
+    assert d.note.str.startswith("TS ").all()
     d["check"] = d.note.str.contains("Check event.",regex=False)
     d["actor"] = d[{"A":"passer_no","B":"fouler_no","C":"thrower_no"}[key]]
     assert d.loc[d.actor.eq("unknown"),"note"].str.contains("unclear").all()
     for r in d.itertuples():
         m,s = map(int,r.match_time.replace("+",":").split(":")[:2])
-        at_split = abs(m*60+s-(1410 if r.half==1 else 4200))<=10
+        at_split = any(abs(m*60+s-b)<=10 for b in (1200,2400,3600,4800))
         assert (r.boundary=="yes")==at_split
 assert C.zone.mod(5).isin([0,1]).all()
 keys = ["team","half","match_time","zone","actor"]
@@ -259,13 +229,13 @@ display(rates(A[~A.check],"team","outcome","success"))
 display(rates(C[~C.check],"team","retained_5s","yes"))
 # %% md
 ## 7. Evidence and review links
-[Assigned T Sports feed](https://www.youtube.com/watch?v=y6rqQDua9Oo) starts around match time 04:17. [Action Sports HD](https://www.youtube.com/watch?v=GT9g-MiCGfg) supplies the opening and starting line-ups. The clock freezes at 45:00 and the reappearing second-half graphic trails elapsed time by approximately 105 seconds. Video links start four seconds before the tag.
+[Faculty video](https://www.youtube.com/watch?v=y6rqQDua9Oo) is the sole source of footage. First-half play ends around [43:05](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2581s). Play resumes around [58:57](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3533s). The last playing sequence ends around [1:48:13](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=6488s). Added-time boards show +2 and +4. The first-half clock freezes at 45:00. The returning second-half clock lags elapsed time by roughly 105 seconds. Use video timestamps to find incidents. Each link starts four seconds early. Written match records support names, minutes and disputed attribution.
 
 The [Dhaka Tribune](https://www.dhakatribune.com/sport/football/294861/booters-lose-3-1-to-nepal-in-fifa-friendly) describes the two headed goals. The [Kathmandu Post](https://kathmandupost.com/football/2022/09/27/bista-hat-trick-gives-nepal-3-1-win) credits Bishal Rai on the third. [The Himalayan Times](https://thehimalayantimes.com/sports/bista-nets-hat-trick-as-nepal-beat-bangladesh) credits Suman Aryal, but No. 8 stands by the ball while No. 6 is away from it at TS 33:04. Shirt numbers on screen take priority over the [secondary roster](https://terracewars.com/en/match/espn_654300--nepal-vs-bangladesh). The Ghosh booking is visible on TS at 19:51 despite its absence from 11v11. The Thakuri and Fahim cards are linked by match record and incident sequence, with uncertain timing. Roles use the nearest codebook category.
 
-The assigned intervals are provisional. M1 covers kick-off to 23:30, M2 continues until half-time, M3 covers restart to 70:00 and M4 continues until full-time. Both reviewers should check any boundary row. Filter on **check** for possible inclusion errors. The full register provides a link for every row.
+Proposed match-clock splits are 20:00, 40:00, 60:00 and 80:00. Adjacent members should independently check events within ten seconds. A21 could be a shot. A39 may target a player outside the area. The C34 throw is hidden by a substitution. Filter on **check** for these three rows.
 # %%
-feeds = {"AS":"GT9g-MiCGfg","TS":"y6rqQDua9Oo"}
+feeds = {"TS":"y6rqQDua9Oo"}
 def clip(note):
     src,ts = note.split()[:2]
     m,s = map(int,ts.split(":"))

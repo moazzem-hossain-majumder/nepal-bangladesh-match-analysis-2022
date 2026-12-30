@@ -2,7 +2,7 @@
 
 **CSE490D · Group 8 · International friendly · 27 September 2022 · Kathmandu**
 
-Bangladesh attempted 33 deliveries into the box and Nepal attempted 29. Two Nepal free kicks from opposite flanks led to headed goals by Anjan Bista. Bangladesh kept possession for five seconds after just one of its nine throws into the box.
+Bangladesh attempted 31 deliveries into the box and Nepal attempted 29. Two Nepal free kicks from opposite flanks led to headed goals by Anjan Bista. Bangladesh kept possession for five seconds after just one of its seven throws into the box.
 
 ## Reviewed files
 
@@ -10,11 +10,11 @@ Bangladesh attempted 33 deliveries into the box and Nepal attempted 29. Two Nepa
 
 | Task | Bangladesh | Nepal | Total |
 |---|---:|---:|---:|
-| Box entries | 33 | 29 | 62 |
+| Box entries | 31 | 29 | 60 |
 | Fouls committed | 14 | 9 | 23 |
-| Throw-ins | 24 | 19 | 43 |
+| Throw-ins | 21 | 19 | 40 |
 
-Twelve throw-ins also counted as box entries. The 128 rows describe **116 distinct plays**. Both teams use the same 25 zones with Bangladesh attacking upwards.
+Ten throw-ins also counted as box entries. The 123 rows describe **113 distinct plays**. Both teams use the same 25 zones with Bangladesh attacking upwards.
 
 ![Box entry origins for Bangladesh and Nepal](outputs/Group8-01a2b79f/figures/entries.png)
 
@@ -22,11 +22,18 @@ Twelve throw-ins also counted as box entries. The 128 rows describe **116 distin
 
 ## Evidence and limitations
 
-The [assigned T Sports broadcast](https://www.youtube.com/watch?v=y6rqQDua9Oo) starts around 04:17 on the match clock. [Action Sports HD](https://www.youtube.com/watch?v=GT9g-MiCGfg) covers the opening. The second review sampled frames at 1.5-second intervals and examined disputed sequences more closely. Fast restarts and camera cuts may still conceal events.
+The [faculty video](https://www.youtube.com/watch?v=y6rqQDua9Oo) is the only footage used. **The first 4 minutes and 17 seconds are missing.** No events have been added for that period. Counts cover available play. Reported player minutes cover the full match, so rates for starters may be understated.
 
-The [review log](work/reviewlog.md) traces the original eight flags, five additions and one removal. Three cases remain provisional. A23 may be a shot, A41 may target a player outside the box, and a substitution cut hides C37. The notebook also reports results with those cases excluded. Seventeen entry outcomes remain unknown.
+| Video position | Observation |
+|---|---|
+| 00:00 | Match clock reads 04:17 |
+| About 43:05 | First half ends, +2 shown |
+| About 58:57 | Second half begins |
+| About 1:48:13 | Last visible play, +4 shown. The recording continues with post-match coverage. |
 
-The AI tagger IDs identify time intervals. Group member details and the two adjacent reviewers’ check of A49 at 69:53 are pending.
+[Member 1 checklist](outputs/Member1_review.html) · [Review log and direct video links](work/reviewlog.md)
+
+The five provisional match-clock intervals split at 20:00, 40:00, 60:00 and 80:00. C7 at 20:02 needs both M1 and M2 to review it. The AI labels identify time slots. Group details remain pending. Three uncertain events are retained under the brief’s rules. The notebook shows the effect of excluding them. Fifteen box-entry outcomes remain unknown.
 
 ## Reproduce the analysis
 
@@ -45,4 +52,3 @@ To regenerate the executed notebook and figures from the workbook, run `python n
 - [Case study brief](CSE490D_Case_Study_Brief.pdf), [match assignments](match_assignments%20%281%29.pdf) and [original template](tagging_workbook.xlsx) contain the course materials.
 - [outputs/](outputs/) contains the reviewed deliverables.
 - [work/](work/) contains the event records, analysis, workbook and report builders, previews, logs and verification scripts. The spreadsheet builder uses Node.js and `@oai/artifact-tool`. The report builder uses ReportLab and Windows Times New Roman fonts. The frame sampling utility expects local video files.
-- [work/v1/](work/v1/) and [work/v1.zip](work/v1.zip) preserve the earlier draft for comparison. Use the files in `outputs/` for the current analysis.
