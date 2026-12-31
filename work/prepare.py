@@ -44,24 +44,12 @@ D={k:[] for k in 'ABC'}
 def clock(t):return '%02d:%02d'%divmod(t,60)
 for line in Path('coded.txt').read_text(encoding='utf8').strip().splitlines():
  src,code,z,a,r,k,o,desc=line.split(' ',7)
- if src=='1141': r='15'
- if src=='2384': a='6';k='h';desc='No. 6 pulls the shirt before No. 13 joins the challenge.'
- if src=='126': desc='Deep cross. Keeper rushes out, first touch unclear.'
- if src=='3678':a='5';desc='Contact from behind near halfway. Type unclear, Magar stays upright. Nepal restart.'
- if src in ['2084','4131']:a='2'
- if src=='5996':r='14'
- if src=='1141':desc='Sujal seated after tackle. Ghosh named on graphic at match time 24:08.'
- if src in ['378'] and code=='DA':o='?'
- if src=='4583' and code=='DA':o='?'
- if src in ['4984','5870'] and code=='NA':o='?'
- if src=='2475':k='?'
- if src=='5135':desc='Through ball reaches keeper.'
- if src in ['2267','5128','4693']:desc='Check event. '+desc
  v=int(src)
  assert 0<=v<=2585 or 3537<=v<=6493
  h=1 if v<3000 else 2
  tau=v+257 if h==1 else v-837 if v<3665 else v-942 if v<6342 else v-944
- est= (h==2 and v<3665) or (h==1 and tau>=2700)
+ if v==944: tau=1202  # Display at release, between whole video seconds.
+ est= (h==2 and (v<3665 or v>=6342)) or (h==1 and tau>=2700)
  tm=clock(tau) if tau<h*2700 else str(h*45)+'+'+clock(tau-h*2700).lstrip('0').rjust(4,'0')
  seg=1+sum(tau>=b for b in [1200,2400,3600,4800])
  boundary='yes' if any(abs(tau-b)<=10 for b in [1200,2400,3600,4800]) else 'no'

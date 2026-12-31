@@ -17,13 +17,27 @@ for name,k in zip(['Players','A_BoxEntries','B_Fouls','C_ThrowIns'],['Players','
   for j,v in enumerate(expected):
    found=frame.iat[i,j]
    assert (pd.isna(found) if v==None else found==v),(k,i,j,v,found)
-assert [(k,r[0]) for k in 'ABC' for r in data[k] if 'Check event.' in r[-1]]==[('A',21),('A',39),('C',34)]
+assert [(k,r[0]) for k in 'ABC' for r in data[k] if 'Check event.' in r[-1]]==[('A',4),('A',28),('A',32),('A',40),('C',35)]
 assert not B.note.str.contains('TS 65:12').any()
-assert len(A[A.outcome.isna()])==15
-assert C.retained_5s.isna().sum()==3
+assert len(A[A.outcome.isna()])==6
+assert C.retained_5s.isna().sum()==6
 assert C[C.boundary=='yes'].event_id.tolist()==[7]
 assert not A.boundary.eq('yes').any() and not B.boundary.eq('yes').any()
-assert (len(A),len(B),len(C),len(paired))==(60,23,40,10)
+assert (len(A),len(B),len(C),len(paired))==(60,21,42,9)
+assert [d.groupby('team').size().tolist() for d in tasks.values()]==[[29,31],[13,8],[21,21]]
+assert A.outcome.eq('success').groupby(A.team).sum().tolist()==[4,6]
+assert C.retained_5s.eq('yes').groupby(C.team).sum().tolist()==[12,12]
+assert C.length.eq('long').groupby(C.team).sum().tolist()==[16,10]
+assert C.loc[C.event_id.eq(7),'length'].item()=='long'
+assert len(A)+len(B)+len(C)-len(paired)==114
+import csv
+mapping=list(csv.DictReader((w.parent/'review/event-map.csv').open()))
+current={k+str(r[0]):r[-1].split()[1] for k in 'ABC' for r in data[k]}
+live=[r for r in mapping if r['current_id']!='removed']
+assert len(live)==len(current)==123
+assert {r['current_id'] for r in live}==set(current)
+for r in live:
+ assert current[r['current_id']]=='%02d:%02d'%divmod(int(r['current_video_seconds']),60)
 with ZipFile(source) as z:
  assert z.testzip()==None
  for path in z.namelist():

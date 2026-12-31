@@ -1,0 +1,144 @@
+play_id,task,existing_id,result,finding_id,reason
+IND-002,B,B1,matched,,"Matched within 1s (05:37, OPP, z13)."
+IND-003,A,A1,field_difference,AG-043,Matched (dt=0s); diffs: zone 11->16; type cross->lofted pass; outcome BLANK->fail
+IND-004,B,B2,field_difference,,Matched (dt=0s); diffs: type push->trip; fouler unknown->2
+IND-005,A,A2,matched,,"Matched within 0s (07:04, OPP, z16)."
+IND-006,C,C1,field_difference,AG-035,Matched (dt=3s); diffs: retained_5s no->yes
+IND-007,A,A3,field_difference,AG-035,Matched (dt=2s); diffs: zone 20->19; type throw-in->lofted pass; outcome BLANK->fail
+IND-008,A,A4,field_difference,,Matched (dt=1s); diffs: zone 1->5
+IND-009,A,A5,matched,,"Matched within 0s (09:51, BD, z19)."
+IND-010,C,C2,field_difference,AG-044,Matched (dt=0s); diffs: retained_5s no->yes
+IND-010,A,A6,field_difference,AG-043,Matched (dt=0s); diffs: outcome BLANK->fail
+IND-011,B,B3,field_difference,,Matched (dt=0s); diffs: zone 19->15
+IND-012,C,C3,matched,,"Matched within 0s (11:39, OPP, z20)."
+IND-013,C,C4,field_difference,,Matched (dt=1s); diffs: zone 10->15
+IND-014,B,B4,field_difference,,Matched (dt=1s); diffs: zone 8->9; fouler unknown->8
+IND-015,A,A7,field_difference,,Matched (dt=0s); diffs: zone 8->9
+IND-016,C,C5,matched,,"Matched within 0s (14:13, BD, z15)."
+IND-017,B,B5,field_difference,,Matched (dt=0s); diffs: zone 18->19; fouler unknown->32
+IND-018,C,C6,field_difference,,Matched (dt=1s); diffs: zone 11->16
+IND-019,B,B6,field_difference,,Matched (dt=1s); diffs: zone 6->1
+IND-020,A,A8,field_difference,,Matched (dt=1s); diffs: zone 6->1
+IND-021,B,B7,matched,,"Matched within 0s (19:00, OPP, z15)."
+IND-022,B,B8,field_difference,,Matched (dt=1s); diffs: type other->trip
+IND-023,C,C7,field_difference,,Matched (dt=1s); diffs: length short->long
+IND-025,C,C8,field_difference,,Matched (dt=0s); diffs: zone 6->11
+IND-027,C,C9,matched,,"Matched within 1s (22:05, OPP, z20)."
+IND-028,A,A9,field_difference,AG-043,Matched (dt=1s); diffs: zone 13->19; outcome BLANK->success
+IND-029,B,B9,field_difference,,Matched (dt=0s); diffs: zone 8->7; type trip->tackle from behind
+IND-030,A,A10,field_difference,,Matched (dt=5s); diffs: zone 8->7
+IND-032,C,C10,field_difference,AG-044,Matched (dt=0s); diffs: zone 6->1; retained_5s yes->no
+IND-032,A,A11,field_difference,AG-043,Matched (dt=0s); diffs: zone 6->1; outcome BLANK->fail
+IND-033,A,A12,field_difference,,Matched (dt=1s); diffs: zone 19->20; type ground pass->through ball
+IND-035,A,A13,matched,,"Matched within 0s (27:53, BD, z20)."
+IND-036,C,C11,field_difference,AG-044,Matched (dt=0s); diffs: retained_5s BLANK->yes
+IND-037,A,A14,field_difference,AG-039,Matched (dt=3s); diffs: zone 13->1; type lofted pass->cross; outcome BLANK->fail; passer unknown->2
+IND-039,C,C12,field_difference,,Matched (dt=2s); diffs: zone 11->16; length long->short
+IND-040,C,C13,matched,,"Matched within 1s (30:15, BD, z21)."
+IND-040,A,A15,field_difference,AG-043,Matched (dt=1s); diffs: outcome BLANK->fail
+IND-041,A,A16,field_difference,,Matched (dt=0s); diffs: passer unknown->6
+IND-042,C,C14,matched,,"Matched within 0s (31:44, BD, z15)."
+IND-043,A,A17,field_difference,,Matched (dt=2s); diffs: zone 25->20
+IND-044,C,C15,matched,,"Matched within 0s (32:18, BD, z20)."
+IND-045,C,C16,field_difference,,Matched (dt=1s); diffs: zone 6->10
+IND-046,C,C18,field_difference,,Matched (dt=1s); diffs: zone 21->16
+IND-046,A,A19,field_difference,,Matched (dt=1s); diffs: zone 21->16
+IND-047,B,B10,field_difference,,Matched (dt=1s); diffs: type other->arm / elbow
+IND-048,A,A20,matched,,"Matched within 0s (37:33, OPP, z10)."
+IND-049,C,C20,field_difference,AG-044,Matched (dt=0s); diffs: length long->short
+IND-051,C,C21,matched,,"Matched within 1s (39:47, OPP, z16)."
+IND-053,B,B12,field_difference,,Matched (dt=1s); diffs: fouler 12->4
+IND-054,A,A22,field_difference,,Matched (dt=1s); diffs: passer unknown->11
+IND-055,C,C22,matched,,"Matched within 2s (43:59, OPP, z15)."
+IND-056,B,B13,matched,,"Matched within 3s (44:01, OPP, z15)."
+IND-057,C,C23,matched,,"Matched within 1s (45+0:32, BD, z16)."
+IND-058,B,B14,matched,,"Matched within 0s (45+0:37, OPP, z17)."
+IND-059,B,B15,field_difference,,Matched (dt=0s); diffs: type other->trip
+IND-060,A,A24,field_difference,AG-043,Matched (dt=1s); diffs: outcome BLANK->fail
+IND-061,C,C24,field_difference,AG-044,Matched (dt=0s); diffs: zone 10->5; length long->BLANK; retained_5s no->BLANK
+IND-064,A,A25,field_difference,,Matched (dt=0s); diffs: zone 12->6; type through ball->lofted pass
+IND-065,A,A26,field_difference,,Matched (dt=1s); diffs: zone 5->10; passer unknown->6
+IND-066,A,A27,field_difference,AG-021,Matched (dt=0s); diffs: zone 21->16; type ground pass->cross
+IND-067,B,B16,field_difference,AG-041,Matched (dt=1s); diffs: type other->push; fouler 5->6
+IND-069,C,C26,field_difference,AG-037,Matched (dt=12s); diffs: team OPP->BD; zone 25->20; retained_5s yes->no; thrower unknown->2
+IND-070,A,A28,field_difference,AG-037,Matched (dt=7s); diffs: team OPP->BD; zone 13->25; type lofted pass->cross
+IND-071,C,C27,field_difference,,Matched (dt=0s); diffs: zone 21->16
+IND-071,A,A29,field_difference,AG-043,Matched (dt=0s); diffs: zone 21->16; outcome BLANK->success
+IND-072,A,A30,matched,,Matched at 50:49; direct zoom confirmed first touch near goal line ambiguous between BD CB and OPP #14 (keeping fail).
+IND-074,C,C28,field_difference,AG-044,Matched (dt=1s); diffs: retained_5s yes->no; thrower 2->7
+IND-075,B,B17,field_difference,,Matched (dt=0s); diffs: fouler unknown->11
+IND-076,A,A32,field_difference,,Matched (dt=0s); diffs: passer unknown->2
+IND-077,A,A33,field_difference,,Matched (dt=0s); diffs: passer unknown->8
+IND-078,A,A34,field_difference,,Matched (dt=1s); diffs: zone 17->16; type ground pass->cross
+IND-079,A,A35,field_difference,,Matched (dt=1s); diffs: zone 18->16; type through ball->cross; passer unknown->9
+IND-080,B,B18,field_difference,,Matched (dt=1s); diffs: fouler unknown->11
+IND-081,C,C29,field_difference,,Matched (dt=1s); diffs: length long->short
+IND-082,A,A36,field_difference,,Matched (dt=0s); diffs: passer unknown->15
+IND-083,A,A37,field_difference,,Matched (dt=1s); diffs: passer unknown->8
+IND-084,C,C30,matched,,"Matched within 0s (60:41, BD, z25)."
+IND-084,A,A38,field_difference,AG-043,Matched (dt=0s); diffs: outcome BLANK->success
+IND-085,B,B19,field_difference,,Matched (dt=1s); diffs: fouler unknown->12
+IND-086,A,A39,uncertain,AG-034,"Mandatory targeted check: matched at 62:31 (OPP #4 FK z18); header won outside box, intended depth remains unresolved."
+IND-087,C,C31,field_difference,AG-044,Matched (dt=1s); diffs: retained_5s BLANK->no; thrower 2->23
+IND-088,A,A40,field_difference,,Matched (dt=1s); diffs: type through ball->lofted pass
+IND-089,C,C32,field_difference,,Matched (dt=8s); diffs: length short->long
+IND-090,A,A41,field_difference,AG-043,Matched (dt=0s); diffs: outcome BLANK->success
+IND-091,A,A42,field_difference,,Matched (dt=0s); diffs: type cross->lofted pass; passer unknown->11
+IND-092,C,C33,matched,,"Matched within 1s (67:22, OPP, z1)."
+IND-092,A,A44,field_difference,AG-043,Matched (dt=1s); diffs: outcome BLANK->fail
+IND-093,A,A45,matched,,"Matched within 0s (68:02, OPP, z1)."
+IND-094,B,B20,field_difference,AG-042,Matched (dt=4s); diffs: type other->trip
+IND-095,A,A46,matched,,"Matched within 1s (68:45, BD, z25)."
+IND-096,C,C34,uncertain,AG-044,Mandatory targeted check: BD sub cut (69:37-69:48) hides OPP throw-in from z5 (workbook lists z10 where play resumed).
+IND-097,A,A47,matched,,"Matched within 1s (69:53, OPP, z8)."
+IND-098,A,A48,matched,,"Matched within 1s (71:57, BD, z25)."
+IND-100,C,C35,field_difference,,Matched (dt=0s); diffs: thrower 21->6
+IND-101,A,A51,field_difference,AG-040,Matched (dt=2s); diffs: outcome fail->success
+IND-102,A,A52,field_difference,,Matched (dt=13s); diffs: zone 8->9; passer unknown->13
+IND-103,A,A53,field_difference,AG-043,Matched (dt=0s); diffs: outcome BLANK->fail
+IND-104,C,C36,field_difference,AG-044,Matched (dt=0s); diffs: zone 15->10; retained_5s yes->no; boundary no->yes
+IND-106,C,C38,matched,AG-036,"Matched within 0s (80:16, BD, z25)."
+IND-107,A,A54,field_difference,AG-036,Matched (dt=3s); diffs: zone 25->20; type throw-in->cross; passer 12->2
+IND-108,C,C39,field_difference,,Matched (dt=1s); diffs: thrower 2->7
+IND-108,A,A55,field_difference,AG-043,Matched (dt=1s); diffs: outcome BLANK->success; passer 2->7
+IND-109,C,C40,field_difference,,Matched (dt=1s); diffs: length long->short; thrower unknown->14
+IND-110,B,B22,field_difference,AG-042,Matched (dt=1s); diffs: zone 12->17; card yellow->none
+IND-113,B,B23,field_difference,,Matched (dt=1s); diffs: zone 9->8; type trip->push
+IND-115,A,A56,field_difference,AG-043,Matched at 86:15; crowd header ambiguous between fail (workbook) and OPP first touch (analyst); flagged for human check.
+IND-116,A,A57,field_difference,AG-038,Matched (dt=0s); diffs: zone 5->1; passer unknown->6
+IND-117,A,A58,field_difference,,Matched (dt=0s); diffs: passer unknown->14
+IND-001,A,,missing,AG-001,Confirmed missed BD through ball from z19 into Nepal box (GK #16 collects).
+IND-024,A,,missing,AG-002,Confirmed missed OPP #8 cross from z1 into BD box (cleared inside box).
+IND-026,C,,missing,AG-003,"Confirmed missed first of two consecutive OPP throw-ins (22:02 short, retained=yes; C9 matches IND-027 at 22:05 long, retained=no)."
+IND-031,A,,missing,AG-004,Confirmed missed OPP GK #16 long kick from outside box (z16) into BD box (headed clear inside box).
+IND-034,A,,missing,AG-005,Confirmed missed OPP lofted pass from z7 into BD box (first touch inside box before parried shot & rebound goal).
+IND-038,C,,uncertain,AG-015,Probable hidden BD throw-in during T Sports black glitch+replay (00:24:39-46); alternative is BD FK.
+IND-050,A,,uncertain,AG-016,Borderline intended-depth BD #12 lofted pass intercepted short of box.
+IND-052,A,,missing,AG-006,Confirmed missed BD #11 lofted pass from z25 into box before offside whistle (Group 8 wrongly tagged B11 foul instead).
+IND-057,A,,uncertain,AG-017,3.5s coach cut hides BD #2 throw-in release; unlikely direct box entry (BD #9 ~2m outside box at resume).
+IND-062,C,,uncertain,AG-018,Broadcast splice at 00:59:19 hides intervening play between BD #2 throw at z5 (C24) and second throw at z15.
+IND-063,B,,uncertain,AG-019,"Contact clearly seen (BD #15->OPP #13) and stationary ball played calmly, but no whistle or ref signal audible/visible."
+IND-068,A,,uncertain,AG-020,OPP #23/#32 diagonal lofted ball from z14 contested right on/outside BD 18-yd box edge (borderline intended depth).
+IND-073,C,,missing,AG-007,"Confirmed missed OPP #6 short throw-in from z10 in full wide camera view, retained past +5s."
+IND-099,C,,missing,AG-008,"Confirmed missed OPP long throw-in from z11, BD wins possession at +5s."
+IND-105,A,,missing,AG-009,Confirmed missed BD #12 diagonal lofted pass from z11 bouncing inside Nepal box to GK #16.
+IND-111,A,,missing,AG-010,Confirmed missed OPP GK #16 long FK from z17 into BD box (cleared inside box).
+IND-112,A,,missing,AG-011,Confirmed missed OPP #6 ground pass from z10 into BD box (deflected inside box by BD #2).
+IND-114,B,,missing,AG-012,Confirmed missed second live BD foul on OPP #13 in z8 at 86:01 (17s after B23 at 85:44).
+IND-118,C,,missing,AG-013,"Confirmed missed OPP short throw-in from z11, retained past +5s."
+IND-119,A,,missing,AG-014,Confirmed missed BD left-wing cross from z16 into box (headed clear inside box).
+,A,A18,existing_only,,Genuine BD z21 cross deflected out near byline; missed during 1-FPS direct scan of h1_06.
+,A,A21,uncertain,AG-032,Mandatory targeted check: BD #11 right-footed effort from z25 hits side netting (unresolved shot vs cross).
+,A,A23,existing_only,AG-030,Wrongly included shot: BD #11 weak left-footed direct shot on goal (commentary + static teammates).
+,A,A31,uncertain,AG-033,Edge-of-box scramble/rebound after A30 (uncertain whether separate qualifying pass or duplicate/shot).
+,A,A43,existing_only,AG-027,Not a box entry: OPP long ball sailed wide near touchline; BD GK slid to clear ~10m outside box.
+,A,A49,existing_only,,Genuine BD z25 cross caught by GK #16; missed on Pass 1 of h2_06.
+,A,A50,existing_only,AG-031,Wrongly included shot: BD #15 left-footed shot from outside box saved by GK #16.
+,A,A59,existing_only,AG-028,Not a box entry: BD backward pullback from z21 bounced ~5m outside box near top of D.
+,A,A60,existing_only,AG-029,"Not a box entry: BD final lofted ball dropped ~8-10m short/outside box (OPP #24, not #32 inside box)."
+,B,B11,existing_only,AG-023,Not a foul: AR flag & ref straight-arm signal show offside indirect FK after IND-052.
+,B,B21,existing_only,AG-024,Not a foul: clean BD #14 shield over goal line; ref signalled BD goal kick.
+,C,C17,existing_only,,Genuine OPP z10 long throw-in back across halfway (retained); missed during 1-FPS direct scan of h1_06.
+,C,C19,existing_only,,"Probable off-camera OPP z10 throw-in (ball-boy held ball at t=1881.75s, live by t=1891s before B10); missed release view."
+,C,C25,existing_only,AG-025,Not a throw-in: open-play aerial ball kept in play by BD #3 Yeasin Arafat and passed back.
+,C,C37,existing_only,AG-026,Not a throw-in: post-injury restart pass out from back following offside indirect FK.

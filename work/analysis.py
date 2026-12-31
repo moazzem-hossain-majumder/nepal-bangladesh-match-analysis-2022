@@ -95,6 +95,7 @@ delivery = A[A.pass_type=="throw-in"]
 paired = delivery[keys].merge(C[keys+["length"]],on=keys,how="left",validate="one_to_one")
 assert paired.length.eq("long").all()
 print(len(P),"players and",len(paired),"throws also counted in A")
+display(paired)
 display(pd.concat({k:d.groupby(["tagger_id","team"]).size() for k,d in tasks.items()},axis=1).fillna(0).astype(int))
 # %% md
 ## 2. Box entries and fouls (Q1–Q3)
@@ -229,11 +230,9 @@ display(rates(A[~A.check],"team","outcome","success"))
 display(rates(C[~C.check],"team","retained_5s","yes"))
 # %% md
 ## 7. Evidence and review links
-[Faculty video](https://www.youtube.com/watch?v=y6rqQDua9Oo) is the sole source of footage. First-half play ends around [43:05](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2581s). Play resumes around [58:57](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3533s). The last playing sequence ends around [1:48:13](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=6488s). Added-time boards show +2 and +4. The first-half clock freezes at 45:00. The returning second-half clock lags elapsed time by roughly 105 seconds. Use video timestamps to find incidents. Each link starts four seconds early. Written match records support names, minutes and disputed attribution.
+[Faculty video](https://www.youtube.com/watch?v=y6rqQDua9Oo) is the sole source of footage. First-half play ends around [43:05](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2581s). Play resumes around [58:57](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3533s). The last playing sequence ends around [1:48:13](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=6488s). Added-time boards show +2 and +4. The first-half clock freezes at 45:00. The returning second-half clock lags elapsed time by roughly 105 seconds. Use video timestamps to find incidents. Each link starts four seconds early. The picture jumps at 59:19, freezes before signal loss around 1:15:39–1:16:08 and 1:19:11–1:19:23, and resets the clock after 89:59. No extra events are inferred from these gaps. The roster and nominal minutes come from the original preparation. All revised event decisions use the assigned recording, including its commentary.
 
-The [Dhaka Tribune](https://www.dhakatribune.com/sport/football/294861/booters-lose-3-1-to-nepal-in-fifa-friendly) describes the two headed goals. The [Kathmandu Post](https://kathmandupost.com/football/2022/09/27/bista-hat-trick-gives-nepal-3-1-win) credits Bishal Rai on the third. [The Himalayan Times](https://thehimalayantimes.com/sports/bista-nets-hat-trick-as-nepal-beat-bangladesh) credits Suman Aryal, but No. 8 stands by the ball while No. 6 is away from it at TS 33:04. Shirt numbers on screen take priority over the [secondary roster](https://terracewars.com/en/match/espn_654300--nepal-vs-bangladesh). The Ghosh booking is visible on TS at 19:51 despite its absence from 11v11. The Thakuri and Fahim cards are linked by match record and incident sequence, with uncertain timing. Roles use the nearest codebook category.
-
-Proposed match-clock splits are 20:00, 40:00, 60:00 and 80:00. Adjacent members should independently check events within ten seconds. A21 could be a shot. A39 may target a player outside the area. The C34 throw is hidden by a substitution. Filter on **check** for these three rows.
+The five review slots split at match minutes 20, 40, 60 and 80. Review the marked boundary with both adjacent members. Also check the throw at video 93:52 near elapsed minute 80. The display reads 78:10. Filter on **check** for uncertain inclusions. Student sign-off remains pending.
 # %%
 feeds = {"TS":"y6rqQDua9Oo"}
 def clip(note):

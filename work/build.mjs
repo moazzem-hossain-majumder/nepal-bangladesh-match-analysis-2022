@@ -13,14 +13,14 @@ const guides=[
 'AI-G8 tags mark intervals. Both adjacent members should check each boundary row. Keep one combined copy.',
 'TS = elapsed video minutes and seconds. First half 00:00–43:05 (+2), second half 58:57–108:13 (+4), approximately.',
 'Clock est. marks the first-half clock freeze or missing second-half clock. The returning clock lags by about 1:45.',
-'Check event. marks A21, A39 and C34. Blank results are unresolved. Unknown shirts have no assigned names.',
+'Check event. flags uncertain inclusion. Blank results are unresolved. Unknown shirts have no assigned names.',
 'Positions are match role estimates. Minutes use reported substitutions on a 90-minute basis, with 45 for half-time.',
 'TS    https://www.youtube.com/watch?v=y6rqQDua9Oo',
-'Only the faculty video supplies event footage. Written sources support player metadata and match context.',
+'Only the faculty video supplies event footage. Prior roster metadata supplies names and minutes.',
 'Line-ups and minutes    https://www.11v11.com/matches/nepal-v-bangladesh-27-september-2022-376884/',
-'Third goal    https://kathmandupost.com/football/2022/09/27/bista-hat-trick-gives-nepal-3-1-win',
-'Match context    https://www.dhakatribune.com/sport/football/294861/booters-lose-3-1-to-nepal-in-fifa-friendly',
-'Shirt cross-check    https://terracewars.com/en/match/espn_654300--nepal-vs-bangladesh',
+'Coverage gaps    Cut at 59:19 and frozen feeds around 75:39–76:08 and 79:11–79:23 (video time).',
+'Added time    The clock resets after 89:59. Late times are estimates. Check C38 near elapsed 80:00.',
+'Cross-task links    Nine throws also qualify as entry attempts. See the notebook for the paired rows.',
 'Visible shirts take priority, including Rahmat 2 and Arafat 3. See notebook for the revision log and review links.'
 ];
 const read=wb.worksheets.getItem('README');
@@ -72,10 +72,12 @@ wb.recalculate();
 console.log((await wb.inspect({kind:'region',sheetId:'A_BoxEntries',range:'A2:O3',maxChars:700,tableMaxCols:15})).ndjson);
 console.log((await wb.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#N/A|#NAME[?]',options:{useRegex:true,maxResults:5},maxChars:300})).ndjson);
 await (await SpreadsheetFile.exportXlsx(wb)).save(dir+'/Group8.xlsx');
+// Keep the inspection trace with the build logs, outside the submission.
+const trace=dir+'/Group8.xlsx.inspect.ndjson';
+try {await fs.rename(trace,'Group8.xlsx.inspect.ndjson');}
+catch (error) {if(error.code!=='ENOENT') throw error;}
 const saved=await SpreadsheetFile.importXlsx(await FileBlob.load(dir+'/Group8.xlsx'));
 for(const [sheetName,range] of Object.entries({README:'A18:A32',Players:'A1:F7',A_BoxEntries:'A1:O6',B_Fouls:'A1:O6',C_ThrowIns:'A1:O6'})){
  const prev=await saved.render({sheetName,range,scale:sheetName.startsWith('README')||sheetName=='Players'?0.9:0.65,format:'png'});
  await fs.writeFile(sheetName+'.png',new Uint8Array(await prev.arrayBuffer()));
 }
-
-

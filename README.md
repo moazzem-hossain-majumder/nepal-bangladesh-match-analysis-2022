@@ -2,7 +2,9 @@
 
 **CSE490D · Group 8 · International friendly · 27 September 2022 · Kathmandu**
 
-Bangladesh attempted 31 deliveries into the box and Nepal attempted 29. Two Nepal free kicks from opposite flanks led to headed goals by Anjan Bista. Bangladesh kept possession for five seconds after just one of its seven throws into the box.
+Bangladesh attempted 29 box entries and Nepal 31. Nepal scored twice from free kicks delivered from opposite flanks. Each side retained 12 of 18 throw-ins with a known five-second outcome. Bangladesh kept one of five throws into the area with a known result. One further Bangladesh box throw remains unresolved.
+
+[Decisions on all 45 findings](review/decisions.md) · [Old and new event IDs](review/event-map.csv) · [Original independent audit](review/antigravity/findings.md)
 
 ## Reviewed files
 
@@ -10,11 +12,11 @@ Bangladesh attempted 31 deliveries into the box and Nepal attempted 29. Two Nepa
 
 | Task | Bangladesh | Nepal | Total |
 |---|---:|---:|---:|
-| Box entries | 31 | 29 | 60 |
-| Fouls committed | 14 | 9 | 23 |
-| Throw-ins | 21 | 19 | 40 |
+| Box entries | 29 | 31 | 60 |
+| Fouls committed | 13 | 8 | 21 |
+| Throw-ins | 21 | 21 | 42 |
 
-Ten throw-ins also counted as box entries. The 123 rows describe **113 distinct plays**. Both teams use the same 25 zones with Bangladesh attacking upwards.
+Nine throw-ins also counted as box entries. The 123 rows describe **114 distinct plays**. Both teams use the same 25 zones with Bangladesh attacking upwards.
 
 ![Box entry origins for Bangladesh and Nepal](outputs/Group8-01a2b79f/figures/entries.png)
 
@@ -33,7 +35,9 @@ The [faculty video](https://www.youtube.com/watch?v=y6rqQDua9Oo) is the only foo
 
 [Member 1 checklist](outputs/Member1_review.html) · [Review log and direct video links](work/reviewlog.md)
 
-The five provisional match-clock intervals split at 20:00, 40:00, 60:00 and 80:00. C7 at 20:02 needs both M1 and M2 to review it. The AI labels identify time slots. Group details remain pending. Three uncertain events are retained under the brief’s rules. The notebook shows the effect of excluding them. Fifteen box-entry outcomes remain unknown.
+The five provisional match-clock intervals split at 20:00, 40:00, 60:00 and 80:00. C7 at 20:02 needs both M1 and M2 to review it. The AI labels identify time slots. Group details remain pending. Five uncertain inclusions remain flagged in the workbook. Removing A4, A28, A32, A40 and C35 gives 56 entries, 21 fouls and 41 throws. Six first touches and six five-second outcomes remain unknown. The group has not yet signed off.
+
+The broadcast jumps at video 59:19, freezes and loses signal around 1:15:39–1:16:08 and 1:19:11–1:19:23, and resets after match 89:59. The second-half display lags elapsed play by roughly 105 seconds. Also check C38 around elapsed minute 80. Event revisions use targeted frames and selected commentary from the assigned video only. Player names and nominal minutes are carried forward from the original roster.
 
 ## Reproduce the analysis
 
@@ -45,7 +49,7 @@ cd work
 python verify_v2.py
 ```
 
-To regenerate the executed notebook and figures from the workbook, run `python notebook.py` from `work/`. Alternatively, open the notebook in Jupyter with `Group8.xlsx` alongside it and run all cells. The PDF and ZIP are fixed snapshots. The verifier compares the saved files with the packaged copies, so run it before regenerating outputs.
+To regenerate the executed notebook and figures from the workbook, run `python notebook.py` from `work/`. Alternatively, open the notebook in Jupyter with `Group8.xlsx` alongside it and run all cells. Full rebuild order from the work directory is `python prepare.py`, `node build.mjs`, `python notebook.py`, `python snapshot.py`, `python paper.py`, `python render.py`, `python package_review.py`, then `python verify_v2.py`. Review and revise the written conclusions in paper.py and last.py when data changes. The PDF and ZIP are fixed snapshots. The verifier compares the saved files with the packaged copies, so run it before regenerating outputs.
 
 ## Repository contents
 
