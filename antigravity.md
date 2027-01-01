@@ -74,6 +74,8 @@ Save `reconciliation.csv` with `play_id,task,existing_id,result,finding_id,reaso
 - Check [the 49:30 collision](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3909s) together with [the restart](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3976s). Determine independently whether a foul was awarded.
 - Filter every blank outcome, length, retention and fouled position, plus unknown shirts and card decisions. Check player availability against substitutions. Do not assume matching shirt numbers across teams identify the same player.
 - Check ten seconds on both sides of 20:00, 40:00, 60:00 and 80:00 on the match clock. These are provisional five-member splits. Check A4, A28 and A32 for uncertain inclusion. Check C38 near elapsed minute 80 and C7 at 20:02 and look for other boundary plays. Keep one combined row per task with `boundary=yes`. Human reviewers still need to sign off.
+- Check the [chip at 76:08](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5506s) separately from the [carry at 76:20](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5518s). Only the chip is included as A51. Check the intended depth. Reconsider the first goal’s zone using the extended penalty-area line for both B6 and A9. Start the five-second check for C33 at video 1:21:14.5.
+- After the independent pass, compare your calls with the [latest decisions](review/project-recheck.md) and [field comparisons](review/field-recheck.csv). The earlier proposals use different event IDs. Use the [event map](review/event-map.csv) to find the matching plays.
 
 ## 5. Write every anomaly so Group 8 can reproduce it
 
@@ -107,12 +109,12 @@ Recalculate from the workbook independently before comparing with these **baseli
 
 | Task | Bangladesh | Nepal | Total |
 |---|---:|---:|---:|
-| A | 31 | 29 | 60 |
-| B committed | 14 | 9 | 23 |
-| C | 21 | 19 | 40 |
+| A | 29 | 31 | 60 |
+| B committed | 13 | 8 | 21 |
+| C | 21 | 21 | 42 |
 
 - Check the nine shared throws individually. The current 123 task rows represent 114 distinct plays. A missing linked row changes task totals without necessarily adding another play.
-- Check success rates against known outcomes only, including the six unresolved A outcomes. Verify retention using known C outcomes. Recompute percentages after changes. Compare original totals, confirmed corrections only, and the possible impact of unresolved cases separately.
+- Check success rates using known outcomes only. Six A outcomes and seven C outcomes are unresolved. Recompute percentages after changes. Compare original totals, confirmed corrections only, and the possible impact of unresolved cases separately.
 - Check all 25 cells in each map, both halves, player credits and per-90 rates. Count each named player once per event within a task. Confirm the 990 player-minutes per team convention and the missing-opening limitation. Check that the four-page report answers Q1–Q6 and states that 00:00–04:17 is unavailable.
 - Inspect [the verifier](work/verify_v2.py) before running it in a disposable copy with the project dependencies. It executes notebook code and checks fixed baseline values. From the copy’s root run `cd work` followed by `python verify_v2.py`. A pass establishes file consistency only. If rerunning the notebook, use a copy because it writes figures.
 

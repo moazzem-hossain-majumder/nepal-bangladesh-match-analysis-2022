@@ -28,8 +28,8 @@ M1 covers 23 task rows across 21 plays. Watch video 00:00–15:43 and continue t
 | 14:13 | [09:56](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=591s) | C5 | Bangladesh | 15 |
 | 14:23 | [10:06](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=601s) | B5 | Nepal | 18 |
 | 16:51 | [12:34](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=749s) | C6 | Nepal | 11 |
-| 17:01 | [12:44](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=759s) | B6 | Bangladesh | 6 |
-| 17:42 | [13:25](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=800s) | A9 | Nepal | 6 |
+| 17:01 | [12:44](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=759s) | B6 | Bangladesh | 1 |
+| 17:42 | [13:25](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=800s) | A9 | Nepal | 1 |
 | 19:00 | [14:43](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=878s) | B7 | Nepal | 15 |
 | 19:18 | [15:01](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=896s) | B8 | Bangladesh | 20 |
 
@@ -50,11 +50,11 @@ M1 covers 23 task rows across 21 plays. Watch video 00:00–15:43 and continue t
 | 27:53 | [23:36](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1411s) | A16 | Bangladesh | 20 |
 | 28:26 | [24:09](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1444s) | C11 | Nepal | 15 |
 | 28:46 | [24:29](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1464s) | A17 | Nepal | 1 |
-| 29:21 | [25:04](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1499s) | C12 | Bangladesh | 11 |
+| 29:20 | [25:03](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1498s) | C12 | Bangladesh | 11 |
 | 30:15 | [25:58](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1553s) | A18 + C13 | Bangladesh | 21 |
 | 30:46 | [26:29](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1584s) | A19 | Bangladesh | 21 |
 | 31:44 | [27:27](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1642s) | C14 | Bangladesh | 15 |
-| 31:50 | [27:33](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1648s) | A20 | Bangladesh | 25 |
+| 31:49 | [27:32](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1647s) | A20 | Bangladesh | 20 |
 | 32:18 | [28:01](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1676s) | C15 | Bangladesh | 20 |
 | 32:56 | [28:39](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1714s) | C16 | Nepal | 6 |
 | 33:29 | [29:12](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1747s) | C17 | Nepal | 10 |
@@ -94,10 +94,10 @@ M1 covers 23 task rows across 21 plays. Watch video 00:00–15:43 and continue t
 | 53:19 | [69:01](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4136s) | B16 | Bangladesh | 12 |
 | 53:24 | [69:06](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4141s) | A33 | Nepal | 12 |
 | 54:01 | [69:43](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4178s) | A34 | Nepal | 5 |
-| 56:30 | [72:12](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4327s) | A35 | Bangladesh | 17 |
-| 56:54 | [72:36](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4351s) | A36 | Bangladesh | 18 |
+| 56:30 | [72:12](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4327s) | A35 | Bangladesh | 16 |
+| 56:53 | [72:35](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4350s) | A36 | Bangladesh | 16 |
 | 57:04 | [72:46](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4361s) | B17 | Bangladesh | 20 |
-| 58:26 | [74:08](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4443s) | C30 | Bangladesh | 6 |
+| 58:27 | [74:09](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4444s) | C30 | Bangladesh | 6 |
 | 58:47 | [74:29](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4464s) | A37 | Nepal | 5 |
 | 59:11 | [74:53](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4488s) | A38 | Nepal | 5 |
 
@@ -110,12 +110,12 @@ M1 covers 23 task rows across 21 plays. Watch video 00:00–15:43 and continue t
 | 62:31 | [78:13](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4688s) | A40 | Nepal | 18 |
 | 64:09 | [79:51](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4786s) | C32 | Nepal | 16 |
 | 64:50 | [80:32](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4827s) | A41 | Bangladesh | 16 |
-| 65:24 | [81:06](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4861s) | C33 | Bangladesh | 16 |
+| 65:33 | [81:15](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4870s) | C33 | Bangladesh | 16 |
 | 65:36 | [81:18](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4873s) | A42 | Bangladesh | 21 |
 | 66:16 | [81:58](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4913s) | A43 | Bangladesh | 20 |
 | 67:22 | [83:04](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=4979s) | A44 + C34 | Nepal | 1 |
 | 68:02 | [83:44](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5019s) | A45 | Nepal | 1 |
-| 68:18 | [84:00](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5035s) | B19 | Nepal | 11 |
+| 68:14 | [83:56](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5031s) | B19 | Nepal | 11 |
 | 68:45 | [84:27](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5062s) | A46 | Bangladesh | 25 |
 | 69:46 | [85:28](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5123s) | C35 | Nepal | 5 |
 | 69:53 | [85:35](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5130s) | A47 | Nepal | 8 |
@@ -124,7 +124,7 @@ M1 covers 23 task rows across 21 plays. Watch video 00:00–15:43 and continue t
 | 73:09 | [88:51](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5326s) | C36 | Nepal | 11 |
 | 75:09 | [90:51](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5446s) | C37 | Nepal | 15 |
 | 75:41 | [91:23](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5478s) | A50 | Nepal | 6 |
-| 76:20 | [92:02](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5517s) | A51 | Nepal | 8 |
+| 76:08 | [91:49](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5504s) | A51 | Nepal | 9 |
 | 77:09 | [92:51](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5566s) | A52 | Bangladesh | 25 |
 | 78:10 | [93:52](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5627s) | C38 | Bangladesh | 10 |
 | 78:26 | [94:08](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5643s) | A53 | Bangladesh | 11 |

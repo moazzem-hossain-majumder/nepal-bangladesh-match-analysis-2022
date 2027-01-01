@@ -15,10 +15,10 @@
 494 DB 8 - 13 t n Second challenge outside arc. Contact unclear in traffic.
 551 NA 8 - - f n Ball runs beyond attackers near goal line.
 596 DC 15 18 - l y Forward down far side. Distance approximate.
-606 NB 18 - - t n Contact near penalty arc. Direct shot from ensuing kick excluded.
+606 NB 18 - 10 t n Biswas gets up wearing No. 10 at TS 10:34. Nepal Nos. 4 and 32 converge. Fouler unclear.
 754 NC 11 2 - l y Forward along near touchline to attacking third.
-764 DB 6 10 14 t n Two defenders close Bista beside assistant referee.
-805 NA 6 10 14 f y Bista heads in the opening goal.
+764 DB 1 10 14 t n Biswas challenges Bista near the assistant. Zone 1 estimated from the extended box line. Exact boundary unclear.
+805 NA 1 10 14 f y Bista heads in Magar's free kick. Ball appears goal-side of extended box line at TS 13:22. Exact boundary unclear.
 883 NB 15 - 11 t n Leg challenge on Rakib near far touchline. Referee points left. Bangladesh restart.
 901 DB 20 - - o n Arm contact as ball drops. Assistant flags and Nepal keeper restarts. Exact infringement unclear.
 944 NC 15 - - l y Long throw back down far side. Length estimated. Nepal circulate.
@@ -35,12 +35,12 @@
 1416 DA 20 - - c n Far-side ball caught by keeper ahead of runner.
 1449 NC 15 - 13 s y Nepal dribble away from far touchline.
 1469 NA 1 2 - c n Rajbanshi slides to cross. Ball passes through the area untouched.
-1504 DC 11 2 - l y Forward throw. Receiver advances before ball goes out off Nepal.
+1503 DC 11 2 - l y Forward throw. Receiver advances before ball goes out off Nepal.
 1558 DC 21 2 - l y Scramble yields a corner.
 1558 DA 21 2 - t n Deflected behind off Nepal at near post. Corner awarded.
 1589 DA 21 - - c n Short corner followed by cross, keeper gets a hand to it.
 1647 DC 15 18 - l y From halfway down far side. Distance approximate.
-1653 DA 25 - - c n Low ball towards near post fielded by keeper.
+1652 DA 20 - - c n Far-wing cross before the penalty-area line. Keeper collects. Origin estimated.
 1681 DC 20 18 6 s y Short to captain showing for the ball.
 1719 NC 6 2 - s n Near-side contest, Bangladesh emerge with ball.
 1752 NC 10 - - l y Red thrower sends ball back beyond halfway. Nepal retain through defence. Length estimated.
@@ -61,58 +61,58 @@
 2548 NB 20 - - o n Far-side stoppage, type unclear. Captain sets ball.
 2577 DA 20 6 - f ? Packed area, first contact unclear.
 3559 DC 5 2 - l ? Deep near-side throw. Broadcast jumps upfield. Retention unclear.
-3592 NA 12 - - b n Ball through middle. Defender gets across runner.
-3600 NA 5 - - c n Low ball from near side, defence clears.
+3592 NA 12 - - l n High diagonal from deep towards a runner. Defender gets across. Origin estimated.
+3600 NA 5 - - c n Airborne cross from the near side. Bangladesh clear.
 3614 DC 11 - - s y Overhead release visible at far AFC board just before this time.
 3678 DB 13 5 10 o n Badsha named in commentary. Shirt and contact type unclear. Nepal restart.
 3716 NA 14 - - l n Check event. Forward ball met by Rahmat near line. Intended depth unclear.
 3755 DC 20 2 - l n Near-line delivery. Nepal break out after next ball. Length estimated.
 3764 NA 13 - - l n Defender shields and carries away.
-3879 DC 21 12 - l n Nepal clear, goal kick follows.
+3879 DC 21 12 - l n Rakib heads wide (A30). Nepal goal kick. Intended target in the crowd unclear.
 3879 DA 21 12 11 t y Rakib heads wide from long throw. Broadcast identifies him.
 3991 NA 1 - - c n Byline delivery blocked at source, ball stays in play.
 3999 NA 7 - - b ? Check event. Possible through ball during scramble. Intent and first touch unclear.
 4106 NC 10 6 - s y No. 6 throws from near side. Short option and return.
 4131 NC 11 2 8 s n Green player wins ball near far line at about five seconds.
-4141 DB 12 - - t n Feet meet in midfield, immediate restart.
+4141 DB 12 11 13 t n Rakib clips Tamang near the centre circle. Nepal take the free kick quickly.
 4146 NA 12 - - f n Quick diagonal beyond runners, defender concedes corner.
 4183 NA 5 - - k n Keeper punches away under pressure.
-4332 DA 17 - - g n Forward ball closed down at left edge of box.
-4356 DA 18 - - b n Defender steps in front, falls while clearing.
-4366 DB 20 - - o n Two players down after near-side challenge. Nepal restart after changes, contact unclear.
-4448 DC 6 - - l y Far line towards halfway. Length approximate.
+4332 DA 16 - - c n Left-wing cross above head height. Nepal clear inside the area. Origin estimated.
+4355 DA 16 - - c n High cross from the left. A defender steps in front of the runner and clears. Origin estimated.
+4366 DB 20 11 6 o n Rakib and Aryal go down in the aerial challenge. Shirts visible at TS 72:58. Exact contact unclear.
+4449 DC 6 - - l y Far line towards halfway. Length approximate.
 4469 NA 5 - - c n Blocked near byline for corner.
 4493 NA 5 - - k n Near-post defence knock it out of goalmouth.
 4583 DC 25 12 - l n Nepal clear and break.
 4583 DA 25 12 - t ? Contested header before Nepal counter. First contact unclear.
-4591 DB 20 - - t n Near-side counter stopped, treatment follows.
+4591 DB 20 12 10 t n Ghosh stops Magar. Rakib takes the loose ball. The close-up shows Magar wearing No. 10.
 4693 NA 18 4 - f n Check event. Bangladesh win header outside box. Intended depth unclear.
 4791 NC 16 2 - l ? Down far line. Contested at five seconds.
-4832 DA 16 - - b n Keeper comes out to runner.
-4866 DC 16 - - s y Short option on far side.
+4832 DA 16 - - l n Deep, lofted diagonal over the defenders. Keeper comes out to the runner.
+4875 DC 16 - - l ? Long throw down far side at TS 81:14.5. Header after A42 at five seconds. Possession unclear.
 4878 DA 21 - - c y Attacking header across goal. Receiver number unclear.
 4918 DA 20 - - c n Early diagonal under pressure, keeper gathers.
 4984 NC 1 - - l y Deflected behind for corner.
 4984 NA 1 - - t n Yeasin heads behind for a corner.
 5024 NA 1 - - k n Defence heads clear of near post crowd.
-5040 NB 11 - 19 o y Ibrahim stopped by boards. Broadcast confirms yellow. Fouler unclear.
+5036 NB 11 - 19 o y Ibrahim stopped by boards near halfway. Broadcast confirms yellow. Fouler unclear.
 5067 DA 25 11 - c y Low header redirects cross. Replay at 84:46.8 shows change in direction.
 5128 NC 5 - - ? ? Check event. Likely Nepal throw during substitution cut. Time and zone estimated. Result unclear.
 5135 NA 8 - - b n Through ball reaches keeper.
 5259 DA 25 11 - c n Driven across goal, keeper collects.
 5320 DA 25 - - c n High cross claimed by keeper.
 5331 NC 11 - - l n Throw towards halfway. Bangladesh break forward.
-5451 NC 15 21 - s y Short infield then return.
+5451 NC 15 6 - s y Aryal takes the short throw. Dangi is already infield and joins the next exchange.
 5483 NA 6 - 14 c y Bista controls near box line before Bangladesh challenge. Close call.
-5522 NA 8 - - l n Ball towards near post, defender shields.
+5509 NA 9 - - l n Check event. Chip towards a runner entering the area, cut out near the arc. Intended depth unclear. Later carry excluded.
 5571 DA 25 11 - c n Rakib crosses into side netting without a visible touch.
 5632 DC 10 2 - l y Back towards defence. Near elapsed 80:00, displayed 78:10.
 5648 DA 11 12 - l n Diagonal from left reaches Nepal keeper.
-5758 DC 25 12 - l ? Throw reaches No. 2 outside box. Contested after cross at five seconds.
+5758 DC 25 12 2 l ? Ghosh finds Mia outside the area. Possession unclear after Mia's cross (A54) at five seconds.
 5762 DA 20 2 - c n Separate cross after receiving throw outside area. Nepal clear.
-5870 NC 1 2 - l n Keeper takes possession in crowd.
+5870 NC 1 2 - l n Khadka heads the ball (A55) and the keeper collects. Intended target in the crowd unclear.
 5870 NA 1 2 17 t y Weak header from Ritik before keeper collects. Broadcast identifies receiver.
-5943 DC 1 - 1 l y Back towards goalkeeper, who plays with feet.
+5943 DC 1 14 1 l y Kazi follows the ball out and throws back to Rahman, who plays with his feet.
 5996 DB 12 17 14 p ? Fahim challenges on break. Booking unclear in broadcast.
 6086 DB 9 2 13 t n Replay shows contact at feet. Tej sits beside restart.
 6117 NA 5 - - c n Low ball to six-yard crowd, blocked and cleared.

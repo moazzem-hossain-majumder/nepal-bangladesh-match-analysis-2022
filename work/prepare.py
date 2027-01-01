@@ -42,13 +42,16 @@ for i,line in enumerate(R.splitlines()):
  lookup[t,no]=[int(no),name,pos]
 D={k:[] for k in 'ABC'}
 def clock(t):return '%02d:%02d'%divmod(t,60)
+# A whole-second video marker can fall on the other side of a clock tick.
+# Prefer the broadcast reading at release in those cases.
+displayed = {944:1202, 1652:1909, 5509:4568}
 for line in Path('coded.txt').read_text(encoding='utf8').strip().splitlines():
  src,code,z,a,r,k,o,desc=line.split(' ',7)
  v=int(src)
  assert 0<=v<=2585 or 3537<=v<=6493
  h=1 if v<3000 else 2
  tau=v+257 if h==1 else v-837 if v<3665 else v-942 if v<6342 else v-944
- if v==944: tau=1202  # Display at release, between whole video seconds.
+ tau=displayed.get(v,tau)
  est= (h==2 and (v<3665 or v>=6342)) or (h==1 and tau>=2700)
  tm=clock(tau) if tau<h*2700 else str(h*45)+'+'+clock(tau-h*2700).lstrip('0').rjust(4,'0')
  seg=1+sum(tau>=b for b in [1200,2400,3600,4800])
@@ -63,7 +66,7 @@ for line in Path('coded.txt').read_text(encoding='utf8').strip().splitlines():
  if task=='A': row+=[dict(c='cross',b='through ball',l='lofted pass',k='corner',f='free kick',g='ground pass',t='throw-in')[k]]+an+rn[:2]+[dict(y='success',n='fail').get(o),None]
  if task=='B': row+=an+rn+[dict(t='trip',p='push',o='other',h='holding / shirt pull')[k],dict(n='none',y='yellow').get(o)]
  if task=='C': row+=an+rn[:2]+[dict(s='short',l='long').get(k),dict(y='yes',n='no').get(o),None]
- if a=='-' or (task=='B' and r=='-'):desc+=' ID unclear.'
+ if (a=='-' or (task=='B' and r=='-')) and 'Fouler unclear' not in desc:desc+=' ID unclear.'
  if (k=='?' or o=='?') and 'unclear' not in desc.lower():desc+=' Result unclear.'
  row.append('TS '+clock(v)+' | '+('Clock est. ' if est else '')+desc)
  assert len(row)==15

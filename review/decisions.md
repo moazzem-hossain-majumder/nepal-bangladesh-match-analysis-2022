@@ -1,5 +1,7 @@
 # Group 8 decisions after the independent audit
 
+> This records the first revision at `29abf35`. The [second review](project-recheck.md) supersedes the counts of unresolved outcomes, the list of flagged plays and any later changes to the rows below. The [event map](event-map.csv) follows the latest workbook.
+
 Use the [ID lookup](event-map.csv) to match the **original** IDs below to the current workbook. Times in the links are elapsed video time. Links start five seconds early. The [original findings](antigravity/findings.md), proposal CSVs and [preliminary check](codex-check.md) describe the earlier version at `eca65d8`. They remain available for comparison.
 
 I checked all 45 findings using targeted frame sequences from the assigned T Sports recording at 360p, including tighter crops and subsecond steps where needed. I listened to selected passages of the same broadcast, including the disputed shots, offside, player identifications and several headers. This was a targeted AI review. It does not establish continuous human viewing or complete coverage. No other video or match record was consulted to adjudicate events. Names and nominal minutes come from the existing roster.

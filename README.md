@@ -2,9 +2,9 @@
 
 **CSE490D · Group 8 · International friendly · 27 September 2022 · Kathmandu**
 
-Bangladesh attempted 29 box entries and Nepal 31. Nepal scored twice from free kicks delivered from opposite flanks. Each side retained 12 of 18 throw-ins with a known five-second outcome. Bangladesh kept one of five throws into the area with a known result. One further Bangladesh box throw remains unresolved.
+Bangladesh attempted 29 box entries and Nepal 31. Two of Bangladesh’s 17 crosses reached a teammate first (11.8%). Nepal scored twice from free kicks delivered from opposite flanks. Bangladesh kept possession on 11 of 17 throws with a clear five-second outcome (64.7%) and Nepal on 12 of 18 (66.7%).
 
-[Decisions on all 45 findings](review/decisions.md) · [Old and new event IDs](review/event-map.csv) · [Original independent audit](review/antigravity/findings.md)
+[Latest corrections](review/project-recheck.md) · [48 field comparisons](review/field-recheck.csv) · [Earlier decisions on 45 findings](review/decisions.md) · [Old and new event IDs](review/event-map.csv) · [Original independent audit](review/antigravity/findings.md)
 
 ## Reviewed files
 
@@ -35,7 +35,11 @@ The [faculty video](https://www.youtube.com/watch?v=y6rqQDua9Oo) is the only foo
 
 [Member 1 checklist](outputs/Member1_review.html) · [Review log and direct video links](work/reviewlog.md)
 
-The five provisional match-clock intervals split at 20:00, 40:00, 60:00 and 80:00. C7 at 20:02 needs both M1 and M2 to review it. The AI labels identify time slots. Group details remain pending. Five uncertain inclusions remain flagged in the workbook. Removing A4, A28, A32, A40 and C35 gives 56 entries, 21 fouls and 41 throws. Six first touches and six five-second outcomes remain unknown. The group has not yet signed off.
+The five provisional match-clock intervals split at 20:00, 40:00, 60:00 and 80:00. C7 at 20:02 needs both M1 and M2 to review it. The AI labels identify time slots. Group details and student verification remain pending.
+
+Six possible inclusions remain flagged. Omitting A4, A28, A32, A40, A51 and C35 leaves 55 entries, 21 fouls and 41 throws. A51 now refers to the chip at 76:08. The later carry at 76:20 is excluded. Six first touches and seven five-second outcomes remain unclear.
+
+The first goal affects the zone comparison. Using zone 1 for B6 and A9 gives 20 of 31 Nepal attempts in zones where Bangladesh fouled. If both were in zone 6, the overlap would fall to 12 of 31. The notebook shows both calculations.
 
 The broadcast jumps at video 59:19, freezes and loses signal around 1:15:39–1:16:08 and 1:19:11–1:19:23, and resets after match 89:59. The second-half display lags elapsed play by roughly 105 seconds. Also check C38 around elapsed minute 80. Event revisions use targeted frames and selected commentary from the assigned video only. Player names and nominal minutes are carried forward from the original roster.
 
@@ -49,7 +53,9 @@ cd work
 python verify_v2.py
 ```
 
-To regenerate the executed notebook and figures from the workbook, run `python notebook.py` from `work/`. Alternatively, open the notebook in Jupyter with `Group8.xlsx` alongside it and run all cells. Full rebuild order from the work directory is `python prepare.py`, `node build.mjs`, `python notebook.py`, `python snapshot.py`, `python paper.py`, `python render.py`, `python package_review.py`, then `python verify_v2.py`. Review and revise the written conclusions in paper.py and last.py when data changes. The PDF and ZIP are fixed snapshots. The verifier compares the saved files with the packaged copies, so run it before regenerating outputs.
+To regenerate the executed notebook and figures from the workbook, run `python notebook.py` from `work/`. Alternatively, open the notebook in Jupyter with `Group8.xlsx` alongside it and run all cells.
+
+The full build **overwrites the workbook** from [coded.txt](work/coded.txt) and the roster in [prepare.py](work/prepare.py). Save any manual corrections in the source first. From the work directory run `python prepare.py`, `node build.mjs`, `python notebook.py`, `python snapshot.py`, `python paper.py`, `python render.py`, `python package_review.py`, then `python verify_v2.py`. Update the event map for retimed plays. Review the written conclusions in paper.py and last.py and the expected counts in verify_v2.py when data changes. The PDF and ZIP are fixed snapshots.
 
 ## Repository contents
 

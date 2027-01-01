@@ -15,9 +15,9 @@ m=42;full=W-2*m;gap=19;cw=(full-gap)/2;x1=m;x2=m+cw+gap
 for f,v in [('T',''),('TB','bd'),('TI','i'),('TBI','bi')]:
  fm.registerFont(TTFont(f,'C:/Windows/Fonts/times'+v+'.ttf'))
 fm.registerFontFamily('T',normal='T',bold='TB',italic='TI',boldItalic='TBI')
-ink='#152633';teal='#095B60';slate='#425563';rule='#90A9AE'
+ink='#111111';teal=ink;slate='#222222';rule='#333333'
 c=canvas.Canvas(str(root/'Group8_report.pdf'),pagesize=A4)
-c.setTitle('Bangladesh at Nepal | Box entries, fouls and throw-ins')
+c.setTitle('Box entries and set pieces in Nepal’s 3–1 win over Bangladesh')
 c.setAuthor('Group 8')
 def line(x,y,w,col=rule,width=.5):
  c.setLineWidth(width);c.setStrokeColor(HexColor(col));c.line(x,H-y,x+w,H-y)
@@ -30,19 +30,19 @@ def par(x,y,s,w=cw,size=10,ld=12.1,align=TA_JUSTIFY,colour=ink,space=6):
  p.drawOn(c,x,H-y-h)
  return y+h+space
 def section(x,y,title,w=cw):
- label(x+w/2,y+11,title,11,'TB',teal,1)
+ label(x+w/2,y+11,title,10.5,'T',ink,1)
  return y+19
 def sub(x,y,title):
  label(x,y+10.5,title,10.6,'TI',teal)
  return y+16
 def page(n,title):
  c.bookmarkPage('p'+str(n));c.addOutlineEntry(title,'p'+str(n))
- label(m,28,'CSE490D     /     GROUP 8',8.5,'TB',teal)
- label(W-m,28,'NEPAL  3–1  BANGLADESH      /      27 SEPTEMBER 2022',8.5,'T',slate,2)
- line(m,34,full,teal,.8)
- line(m,H-35,full)
- label(m,H-22,'International friendly   •   Dasharath Stadium, Kathmandu',8.4,'TI',slate)
- label(W-m,H-22,f'{n}   /   4',8.5,'TB',teal,2)
+ label(W/2,H-23,str(n),9,'T',ink,1)
+
+
+
+
+
 def finish(*ys):
  assert max(ys)<H-39,ys
  print('Ends',*ys,'limit',H-39)
@@ -52,14 +52,16 @@ def fig(stem,y,cap,width=463):
  c.drawImage(str(root/'figures'/(stem+'.png')),(W-width)/2,H-y-h,width,h)
  return par(m,y+h+3,cap,full,9,10.7,TA_CENTER,slate,11)
 def table(x,y,title,rows,cols,ht=15,sz=9,strong=False):
- label(x+cw/2,y+9,title,9,'TB',teal,1)
- y+=15
+ num,caption=title.split('.  ',1)
+ label(x+cw/2,y+9,num,9,'T',ink,1)
+ label(x+cw/2,y+20,caption,8.7,'T',ink,1)
+ y+=25
  line(x,y,cw,teal,.75)
  cols=[i*cw/sum(cols) for i in cols]
  for n,row in enumerate(rows):
   last=n==len(rows)-1 and strong
-  if n==0 or n%2==0 or last:
-   c.setFillColor(HexColor('#E1EEED' if not n or last else '#F2F6F7'));c.rect(x,H-y-ht,cw,ht,fill=1,stroke=0)
+
+
   xx=x
   for j,(val,width) in enumerate(zip(row,cols)):
    f='TB' if n==0 or last else 'T'
@@ -68,69 +70,88 @@ def table(x,y,title,rows,cols,ht=15,sz=9,strong=False):
    xx+=width
   y+=ht
   if n==0:line(x,y,cw,rule,.45)
+  if strong and n==len(rows)-2:line(x,y,cw,rule,.4)
  line(x,y,cw,teal,.65)
  return y+7
 def ref(x,y,num,txt,url):
  return par(x,y,f'[{num}] <link href="{url}" color="{teal}">{txt}</link>',cw,9,10.7,TA_LEFT,slate,4)
+
+def percent(positive,known):
+ if not known:return '—'
+ return f'{positive/known:.1%}'.replace('.0%','%')
+
+def entry_rows():
+ for kind in ('cross','throw-in','ground pass','through ball','lofted pass','free kick','all'):
+  total,known,hit=data['entries'][kind]
+  rate=f'{hit} / {known}   ({percent(hit,known)})' if known else '—'
+  yield [kind.capitalize(),total,total-known,rate]
+
+def throw_rows():
+ for team,label_text in [('BD','BD'),('OPP','Nepal')]:
+  for length in ('long','short','unclear','overall'):
+   total,known,kept=data['throws'][team][length]
+   yield [f'{label_text} {length}',total,f'{kept} / {known}' if known else '—',percent(kept,known)]
+
 page(1,'Bangladesh box entries and method')
-label(W/2,65,'Bangladesh at Nepal',23,'T',ink,1)
-label(W/2,89,'Box Entries, Fouls and Throw-Ins',18.5,'T',ink,1)
-label(W/2,108,'Group 8   •   CSE490D Mini Case Study',11,'TI',teal,1)
-c.acroForm.textfield(name='authors',tooltip='Section, member names and IDs in M1 to M5 order',x=m+3,y=H-129,width=full-6,height=16,fontName='Times-Roman',fontSize=9,borderWidth=0,fillColor=white,textColor=HexColor(ink),maxlen=150,annotationFlags='print')
-a=par(x1,133,'<b><i>Abstract—</i>Bangladesh attempted 29 box entries and Nepal 31. Two free kicks gave Anjan Bista headed goals. Both teams kept possession after 12 of 18 throws with known outcomes. Bangladesh kept just one of five known throws into the box.</b>',size=9.6,ld=11.3)
-b=par(x2,133,'<b>Scope.</b> The faculty video [1] starts at 04:17 on the match clock. The missing opening is excluded. We count 123 rows and 114 distinct plays because nine throws also qualify as entries. Both teams use Bangladesh’s orientation [2].',size=9.6,ld=11.3)
-y=fig('entries',max(a,b)+1,'<b>Fig. 1.</b> Origins of intended box entries. Small numerals identify zones. Large numerals give counts. Each figure uses a shared scale across its two maps.',445)
-a=section(x1,y,'I.  BANGLADESH IN ATTACK  (Q1)')
-a=par(x1,a,'Bangladesh started 13 of 29 attempts (44.8%) in zones 21 and 25 beside Nepal’s box. Zone 21 supplied seven entries, four from throws. Zone 25 and the deeper right flank in zone 20 supplied six attempts each.')
+label(W/2,49,'Box Entries and Set Pieces in Nepal’s',22,'T',ink,1)
+label(W/2,75,'3–1 Win over Bangladesh',22,'T',ink,1)
+label(W/2,98,'Group 8, CSE490D     |     International friendly, Kathmandu, 27 September 2022',10.5,'TI',ink,1)
+c.acroForm.textfield(name='authors',tooltip='Section, member names and IDs in M1 to M5 order',x=m+3,y=H-119,width=full-6,height=16,fontName='Times-Roman',fontSize=9,borderWidth=0,fillColor=white,textColor=HexColor(ink),maxlen=150,annotationFlags='print')
+a=par(x1,123,'<b><i>Abstract—</i>Bangladesh tried to play the ball into the box 29 times and Nepal 31. Only two of Bangladesh’s 17 crosses reached a teammate first. Nepal sent seven free kicks into the area. Anjan Bista headed in two of them, one from each wing.</b>',size=9.5,ld=11)
+b=par(x2,123,'The T Sports recording [1] starts at 04:17 on the match clock. All counts exclude the missing opening. We used the course grid [2] with Bangladesh attacking upwards in both halves. Nine throws also qualified as box entries, so the 123 rows describe 114 plays.',size=9.8,ld=11.4)
+y=fig('entries',max(a,b)+1,'Fig. 1.   Where each team played the ball towards the penalty area. Small numbers identify zones and large numbers count attempts.',439)
+a=section(x1,y,'I.  BANGLADESH’S BOX ENTRIES')
+a=par(x1,a,'Both successful crosses came after half-time. At 65:36 Bangladesh worked a throw down the left and crossed from zone 21. A teammate headed wide. Just over three minutes later, Rakib Hossain crossed from zone 25 on the right and a teammate got a low header on the ball (68:45).')
 a=table(x1,a,'TABLE I.  BANGLADESH BOX ENTRIES',[
 ['Delivery','Total','Unclear','Success / known'],
-['Cross',15,0,'2 / 15   (13.3%)'],['Throw-in',6,3,'1 / 3   (33.3%)'],['Ground pass',2,0,'1 / 2   (50.0%)'],['Through ball',3,0,'0 / 3   (0%)'],['Lofted pass',2,0,'0 / 2   (0%)'],['Free kick',1,1,'—'],['All',29,4,'4 / 25   (16.0%)']],[78,32,43,90],14,9,True)
-a=par(x1,a,'Rakib Hossain featured in three successes. He received a square pass at 25:33 (A14), headed a long throw wide at 48:57 (A30) and supplied a cross for a low header at 68:45 (A46). A successful entry measures the first touch inside, even when the shot misses.')
-b=section(x2,y,'II.  TAGGING AND COVERAGE')
-b=par(x2,b,'Task A includes deliveries from outside the area intended to enter it. A teammate must touch the ball first inside. The last ball for Sazzad Hossain’s goal came from inside the area at 54:30. It falls outside Task A, as does Jamal Bhuyan’s direct shot against the bar [1].')
-b=par(x2,b,'After an initial frame scan, we checked disputed sequences using closer samples and broadcast commentary. Cuts can hide events. The notebook links each tag to the assigned video. These AI annotations await group review.')
-b=table(x2,b,'TABLE II.  PROVISIONAL REVIEW INTERVALS',[['Slot','Match interval','A','B','C'],['M1','04:17 to 20:00',9,8,6],['M2','20:00 to 40:00',14,2,15],['M3','40:00 to 60:00',15,7,9],['M4','60:00 to 80:00',15,2,8],['M5','80:00 to full-time',7,2,4]],[39,120,27,27,27],14,9)
-b=par(x2,b,'The AI-G8 tags mark intervals only. The workbook keeps one copy of C7 at 20:02. Both M1 and M2 still need to check it under the ten-second boundary rule.',size=9.4,ld=11)
+*entry_rows()],[78,32,43,90],14,9,True)
+a=par(x1,a,'Bangladesh made seven attempts each from zones 20 and 21. Four of the seven in zone 21 were throws. From zone 25 on the opposite wing, four of five were crosses. Nepal cut out both high crosses from the left at 56:30 and 56:53.')
+b=section(x2,y,'II.  WHAT COUNTS AS AN ENTRY?')
+b=par(x2,b,'At 25:33 a short square pass found Rakib just inside the box. We counted it as a successful entry as soon as he touched the ball. The final pass for Sazzad Hossain’s goal at 54:30 started inside the box, so it does not appear in Table I.')
+b=par(x2,b,'We counted passes from outside aimed into the area, including those cut out on the way. A teammate had to get the first touch inside. Shots were excluded. When the camera missed a touch, we kept the attempt and left the result blank.')
+b=par(x2,b,'That leaves 4 successes in 25 clear attempts for Bangladesh (16.0%) and 6 in 29 for Nepal (20.7%). Four Bangladesh outcomes and two Nepal outcomes are missing. If just two of those four Bangladesh deliveries reached a teammate and neither of Nepal’s did, the rates would be 6/29 and 6/31. The order would reverse.')
+b=par(x2,b,'Our provisional match-clock split was M1 04:17–20:00, M2 20:00–40:00, M3 40:00–60:00 including first-half stoppage time, M4 60:00–80:00 and M5 80:00–full time. AI helped tag and review plays using frames and commentary. Group verification is pending.',size=9.5,ld=11.2)
 finish(a,b)
 page(2,'Fouls and Nepal attacks')
-y=section(m,45,'III.  FOULS AND THE ORIGINS OF NEPAL’S ATTACKS  (Q2–Q3)',full)
-y=fig('fouls',y+3,'<b>Fig. 2.</b> Referee decisions by location. Bangladesh committed the fouls on the left. Nepal committed those on the right. The counts include the advantage at 41:57.',474)
-a=sub(x1,y,'A. Where Bangladesh conceded fouls')
-a=par(x1,a,'Bangladesh conceded 13 tagged fouls. Five came in its own deep band (zones 6–10), three around halfway (11–15) and five beyond that band (16–25). Zone 20, high on Bangladesh’s right, had the most with three (23.1%).')
-a=par(x1,a,'Trips accounted for 7/13 (53.8%). Two were pushes (15.4%). The other four (30.8%) include collisions where the footage does not distinguish the exact infringement. At 49:30, the referee stopped play for treatment after a collision. A dropped ball followed, so the log excludes that stoppage.')
-a=table(x1,a,'TABLE III.  WHO DREW THE FOULS?',[
-['Nepal player','Role','Fouls','Zones'],['Anjan Bista','ST',3,'6, 12, 16'],['Bimal Gharti Magar','ST',3,'10, 13, 19'],['Tej Tamang','CM',2,'8, 9'],['Sujal Shrestha','W',1,'8'],['Unidentified','—',4,'12, 20 (3)']],[98,32,34,82],15,9)
-a=par(x1,a,'Bista and Magar drew six of the nine fouls with identified recipients. Each drew one of the two fouls that led to headed goals. Four missing identities limit any ranking of who drew the most contact.')
+y=section(m,45,'III.  WHERE BANGLADESH GAVE AWAY FREE KICKS',full)
+y=fig('fouls',y+3,'Fig. 2.   Fouls committed by Bangladesh (left) and Nepal (right). The right panel includes the advantage played at 41:57.',470)
+a=sub(x1,y,'A. Fouls committed by Bangladesh')
+a=par(x1,a,'Zone 20 had the most Bangladesh fouls, three out of 13. All three were well up the right wing. The two fouls that led to goals came much closer to Bangladesh’s own penalty area, one on each side.')
+a=par(x1,a,'Five fouls came in zones 1–10, three around halfway in zones 11–15 and five further forward. Seven were trips (53.8%) and two were pushes (15.4%). We used “other” for the remaining four. At 49:30 the referee restarted with a dropped ball, so we left that collision out.')
+a=table(x1,a,'TABLE II.  NEPAL PLAYERS FOULED BY BANGLADESH',[
+['Nepal player','Role','Fouls','Zones'],*data['drawn']],[98,32,34,82],15,9)
+a=par(x1,a,'Bimal Gharti Magar drew four fouls, more than anyone else. In zone 20, Rakib challenged Suman Aryal at 57:04 and Bishwanath Ghosh stopped Magar at 60:49. We could not identify the Nepal player in the third incident.')
 a=sub(x1,a,'B. Where Bangladesh won fouls')
-a=par(x1,a,'Bangladesh won eight, two each in zones 15 and 18 and one each in 11, 13, 17 and 20. Four came in zones 16–20 (50.0%). In zone 18, a trip led to Bhuyan’s shot off the bar. Later, the referee played advantage when Sesehang Angdembe held a runner and Biplu Ahmed broke forward.')
-b=sub(x2,y,'C. How the two maps overlap')
-b=par(x2,b,'Nepal’s busiest delivery zones were 1 and 5, with nine and six attempts. Together they supplied 48.4% of its 31 attempts, including all four corners. Bangladesh did not concede a tagged foul in either zone.')
-b=par(x2,b,'The two distributions overlap in zones 6, 8, 10, 12, 13 and 16. In all, 12 of Nepal’s 31 attempts (38.7%) started in one of those six zones. Many deliveries and fouls can share a zone without being part of the same move.')
-b=table(x2,b,'TABLE IV.  TWO FOULS FOLLOWED BY GOALS',[
-['Foul time','Zone','Free kick','Delivery to Bista'],['17:01','6','17:42','Magar  (A9)'],['35:52','10','37:33','Rai  (A23)']],[54,37,62,91],16,9.2)
-b=par(x2,b,'Hemanta Biswas challenged Bista on Bangladesh’s left. Magar delivered the resulting free kick. On the opposite side, Tutul Badsha fouled Magar. After treatment, Bishal Rai crossed for Bista’s third goal [1]. No. 8 stands over the ball in the build-up.')
-b=par(x2,b,'Two of Nepal’s seven free-kick deliveries produced goals. The first touch after the 24:09 kick is unclear. Nepal’s middle goal came from a rebound. A15 records the earlier lifted ball into the area. The shot and rebound do not count as passes.')
-b=sub(x2,b,'D. A specific defensive adjustment')
-b=par(x2,b,'Review who tracks Bista as the kick is taken on each flank. Assign a marker to follow his first run and a second defender to protect the space in front of goal. Practise both sides. In this match the decisive deliveries came from opposite flanks.')
+a=par(x1,a,'Bangladesh won eight fouls. Four were in zones 16–20, including the trip on Hemanta Biswas in zone 18 that gave Jamal Bhuyan his free kick against the bar. The other four came in zones 11, 13 and 15. Only one came after half-time, when Nepal stopped Mohammad Ibrahim near the touchline at 68:14.')
+b=sub(x2,y,'C. Comparing the two maps')
+b=par(x2,b,'Nepal made ten attempts from zone 1 and six from zone 5. Together they account for 16 of 31 attempts (51.6%), including all four corners. Bangladesh committed one foul in zone 1 and none in zone 5.')
+b=par(x2,b,'Twenty of Nepal’s 31 attempts began in a zone where Bangladesh had fouled. That figure depends on the first goal. We placed the foul and free kick just on the goal side of the extended penalty-area line. Moving both to zone 6 would leave only 12 of 31. We therefore checked which free kicks actually followed the fouls.')
+b=table(x2,b,'TABLE III.  TWO FOULS FOLLOWED BY GOALS',[
+['Foul time','Zone','Free kick','Delivery to Bista'],['17:01','1','17:42','Magar  (A9)'],['35:52','10','37:33','Rai  (A23)']],[54,37,62,91],16,9.2)
+b=par(x2,b,'At 17:01 Hemanta Biswas fouled Bista on Bangladesh’s left. Bista got back into the box and headed in Magar’s free kick. At 35:52 Tutul Badsha fouled Magar on the other wing. After the stoppage Bishal Rai took the kick and Bista headed in again [1].')
+b=par(x2,b,'Nepal tried seven free kicks into the box. These two produced the first and third goals. The second came from a rebound after the keeper saved the initial shot.')
+b=sub(x2,b,'D. Defending the second free kick')
+b=par(x2,b,'By the time Rai stood over the ball, Bista had already scored from a similar delivery. The first thing we would check with the defenders is who picked up Bista when he moved into the box. The camera angle does not tell us which defender had that assignment.')
 finish(a,b)
 page(3,'Throw-ins and changes by half')
-y=section(m,45,'IV.  THROW-INS AND SECOND-HALF CHANGES  (Q4, Q6)',full)
-y=fig('throws',y+3,'<b>Fig. 3.</b> Throw-in origins. Only the two touchline columns can contain throws. The counts include releases for which the length or five-second outcome is unclear.',474)
+y=section(m,45,'IV.  THROW-INS AND CHANGES AFTER HALF-TIME',full)
+y=fig('throws',y+3,'Fig. 3.   Throw-in locations. Each team took 21 throws. The two sides of the grid follow Bangladesh’s left and right.',468)
 a=sub(x1,y,'A. Where each side restarted play')
-a=par(x1,a,'Bangladesh took seven throws from zones 16 and 21 (33.3%). Nepal took four each from zones 10, 11 and 15 (57.1%). The outside columns use Bangladesh’s left and right for both teams.')
-a=par(x1,a,'A long throw travelled about 15 m or more or entered the box. Bangladesh went long on 16 of 20 classified throws (80%). Nepal went long on ten of 20 (50%). One length per team was unclear.')
-a=table(x1,a,'TABLE V.  POSSESSION AFTER FIVE SECONDS',[
-['Team and length','Throws','Kept / known','Rate'],['BD long',16,'7 / 13','53.8%'],['BD short',4,'4 / 4','100%'],['BD unclear',1,'1 / 1','100%'],['BD overall',21,'12 / 18','66.7%'],['Nepal long',10,'5 / 8','62.5%'],['Nepal short',10,'7 / 10','70.0%'],['Nepal unclear',1,'0 / 0','—'],['Nepal overall',21,'12 / 18','66.7%']],[84,45,66,48],14.6,9.2)
-a=par(x1,a,'Winning a foul or a restart off an opponent counts as retention. Three outcomes per team were unclear. Both teams range from 12/21 (57.1%) to 15/21 (71.4%) depending on how those plays are resolved. The four successful short Bangladesh throws are a small sample.')
-b=sub(x2,y,'B. What Bangladesh gained from going long')
-b=par(x2,b,'Bangladesh retained one of five box throws with known outcomes (20%) and six of eight other long throws (75%). One box throw and two other long throws remain unresolved. Nepal kept one of two known box throws. The third was contested.')
-b=par(x2,b,'At 30:15 Rahmat Mia won a corner (C13). At 80:16 Ghosh found Mia outside the area (C39). Mia then crossed (A54). Only the cross counts as an entry. Giving the thrower a short option could help Bangladesh keep possession under pressure.')
-b=sub(x2,b,'C. The change after half-time')
-b=table(x2,b,'TABLE VI.  TEAM TOTALS BY HALF',[
+a=par(x1,a,'Bangladesh took four throws from zone 21, next to Nepal’s penalty area, and three from zone 16 further back on the same side. Nepal took four each from zones 10, 11 and 15. Those three zones account for 12 of their 21 throws.')
+a=par(x1,a,'We counted a throw as long if it travelled about 15 m or more or went into the box. Bangladesh went long 17 times out of 20 (85%). Nepal split their throws evenly. We could not judge the length of one throw for each side.')
+a=table(x1,a,'TABLE IV.  POSSESSION AFTER FIVE SECONDS',[
+['Team and length','Throws','Kept / known','Rate'],*throw_rows()],[84,45,66,48],14.6,9.2)
+a=par(x1,a,'Bangladesh kept 11 of 17 throws with a clear outcome and Nepal 12 of 18. Winning a foul or another restart counted as keeping the ball. Bangladesh kept all three short throws, too few to tell whether going short would usually work better.')
+a=par(x1,a,'At 65:33 Bangladesh threw long down the left. Five seconds later the ball was in the air during a header. We counted the first touch on the cross but left possession unclear.')
+b=sub(x2,y,'B. Two throws from the same zone')
+b=par(x2,b,'At 30:15 Rahmat Mia threw into the box from zone 21. Nepal got the first touch and conceded a corner. At 48:57 Bishwanath Ghosh threw from the same zone. Rakib got his head to it and missed. Bangladesh kept possession on the first play. The second was the successful box entry.')
+b=par(x2,b,'Bangladesh kept one of five throws into the box (20%) and six of eight other long throws (75%). One more box throw and three other long throws had unclear outcomes. At 80:16 Ghosh found Mia outside the box and Mia crossed four seconds later. We counted the cross as the entry.')
+b=sub(x2,b,'C. First half and second half')
+b=table(x2,b,'TABLE V.  TEAM TOTALS BY HALF',[
 ['Team','Half','A','Touch','B','C','Kept'],*[[('BD' if r['team']=='BD' else 'Nepal'),r['half'],r['entries'],f"{r['success']}/{r['known A']}",r['fouls committed'],r['throws'],f"{r['kept']}/{r['known C']}"] for r in data['halves']]],[50,30,24,42,23,23,43],15.4,9.2)
-b=par(x2,b,'A counts entry attempts, B fouls committed and C throws. Touch and Kept show successes over known outcomes.',size=9,ld=10.6,align=TA_LEFT,colour=slate)
-b=par(x2,b,'Bangladesh attempted 14 entries before half-time and 15 after. Success rose from 1/11 to 3/14 known attempts. Fouls committed fell from seven to six and fouls won from seven to one. Throw retention fell from 7/10 (70%) to 5/8 (62.5%).')
-b=par(x2,b,'Nepal increased its attempts from 11 to 20, while successful first touches fell from four to two. The missing opening and second-half signal losses limit direct comparisons.')
+b=par(x2,b,'A counts entry attempts, B fouls committed and C throws. Touch and Kept give first touches and throws retained as fractions of known outcomes.',size=9,ld=10.6,align=TA_LEFT,colour=slate)
+b=par(x2,b,'Bangladesh played almost the same number of balls into the area in each half. Three reached a teammate after the break, compared with one before it. Bangladesh also won seven fouls in the first half and only one in the second.')
+b=par(x2,b,'Nepal went from 11 attempts to 20, yet their successful first touches fell from four to two. The missing opening and breaks in the second-half feed left unequal viewing time.')
 finish(a,b)
 
 exec(Path('last.py').read_text(encoding='utf8'))

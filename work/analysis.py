@@ -19,7 +19,6 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
 from IPython.display import display, Image, HTML
 
 source = Path("Group8.xlsx")
@@ -73,6 +72,15 @@ assert P.position.isin(L.iloc[:,7].dropna()).all()
 assert P.minutes_played.between(1,90).all()
 common = {"boundary":0,"team":1,"half":2,"zone":3,"responsible":6}
 extra = {"pass_type":4,"outcome":5,"fouled_position":7,"foul_type":8,"card":9,"length":10,"retained_5s":0}
+def clock_seconds(value):
+    match = re.fullmatch(r"(\d+)(?:\+(\d+))?:([0-5]\d)", value)
+    if match is None:
+        raise ValueError(f"Invalid match clock {value!r}")
+    minute, added, second = match.groups()
+    return 60 * (int(minute) + int(added or 0)) + int(second)
+
+assert clock_seconds("45+1:45") == 46 * 60 + 45
+assert clock_seconds("90+2:19") == 92 * 60 + 19
 for key,d in tasks.items():
     assert d.event_id.is_unique and d.event_id.notna().all()
     assert d[["tagger_id","half","match_time","zone","team","boundary","note"]].notna().all().all()
@@ -86,8 +94,7 @@ for key,d in tasks.items():
     d["actor"] = d[{"A":"passer_no","B":"fouler_no","C":"thrower_no"}[key]]
     assert d.loc[d.actor.eq("unknown"),"note"].str.contains("unclear").all()
     for r in d.itertuples():
-        m,s = map(int,r.match_time.replace("+",":").split(":")[:2])
-        at_split = any(abs(m*60+s-b)<=10 for b in (1200,2400,3600,4800))
+        at_split = any(abs(clock_seconds(r.match_time)-b)<=10 for b in (1200,2400,3600,4800))
         assert (r.boundary=="yes")==at_split
 assert C.zone.mod(5).isin([0,1]).all()
 keys = ["team","half","match_time","zone","actor"]
@@ -128,10 +135,16 @@ comparison = pd.DataFrame({"Nepal entries":zones(nep),"BD conceded":zones(agains
 display(comparison.loc[comparison.sum(axis=1)>0])
 overlap = nep.zone.isin(against.zone)
 print("Shared zones", sorted(set(nep.zone)&set(against.zone)), "cover", int(overlap.sum()),"of",len(nep),f"({overlap.mean():.1%})")
+# B6 and A9 are close to the extension of the penalty-area line.
+# Vary this pair alone so the effect of the zone choice is visible.
+for zone in (1, 6):
+    starts = nep.zone.mask(nep.event_id.eq(9), zone)
+    fouls = against.zone.mask(against.event_id.eq(6), zone)
+    print(f"B6 and A9 in zone {zone}: {starts.isin(fouls).sum()} of {len(nep)} Nepal entries overlap")
 display(A[A.outcome.eq("success")][["event_id","team","match_time","zone","pass_type","passer_name","receiver_name"]])
 # %% md
 ## 3. Throw-ins (Q4)
-A throw beyond approximately 15 m or into the box is long. Retention includes a foul won or the ball leaving play off a defender. A throw into a crowd may win a corner despite an uncertain first touch. Such cases can have a known answer in C and an unknown outcome in A.
+A throw beyond approximately 15 m or into the box is long. Retention includes a foul won or the ball leaving play off a defender. A throw into a crowd may win a corner despite an uncertain first touch. For C33 (65:33) the five-second check falls during the header after A42. We left retention blank. The first touch on the cross still counts in A.
 # %%
 display(rates(C,"team","retained_5s","yes"))
 display(rates(C,["team","length"],"retained_5s","yes"))
@@ -146,36 +159,44 @@ print("Share of classified throws by length")
 display((pd.crosstab(C.team,C.length,normalize="index")*100).round(1))
 # %% md
 ## 4. Six zone maps
-Bangladesh attacks upward in both halves. The top row starts at 21, the bottom at 1. The small number labels the zone and the large number counts events. The two panels in each pair share a colour scale. Equal cell widths are schematic.
+Bangladesh attacks upwards in both panels. The small number in each corner is the zone ID. The central number is the event count. Both teams share the same scale within each figure.
 # %%
-def maps(left,right,titles,stem):
-    data = [zones(s).to_numpy().reshape(5,5)[::-1] for s in (left,right)]
-    peak = max(1,np.max(data))
-    cmap = LinearSegmentedColormap.from_list("field",["#f4f7f8","#a1d9d4","#268780","#093f50"])
-    fig, axes = plt.subplots(1,2,figsize=(8,4.25))
-    fig.subplots_adjust(left=.01,right=.99,bottom=.075,top=.87,wspace=.08)
-    for ax,values,title,df in zip(axes,data,titles,(left,right)):
-        assert values.sum()==len(df)
-        ax.imshow(values,cmap=cmap,vmin=0,vmax=peak,aspect="auto")
-        ax.set_title(f"{title}  (n = {len(df)})",fontsize=13,weight="bold",color="#17384b",pad=10)
-        for y,x in np.ndindex(5,5):
-            count = values[y,x]
-            ink = "white" if count/peak>=.58 else "#133346"
-            ax.text(x-.41,y-.19,str(21-5*y+x),ha="left",va="center",color=ink,fontsize=9)
-            ax.text(x+.04,y+.092,str(count),ha="center",va="center",color=ink if count else "#83949e",
-                    fontsize=16,fontweight="bold" if count else "normal")
-        for j in np.arange(-.5,5,.999999):
-            ax.axhline(j,c="white",lw=1.7)
-            ax.axvline(j,c="white",lw=1.7)
-        ax.axis("off")
-    fig.text(.5,.019,"Bangladesh attacks ↑      •      Left and right follow Bangladesh",ha="center",fontsize=10,color="#17384b")
-    file=figures/(stem+".png")
-    fig.savefig(file,dpi=240,facecolor="white")
+def maps(left, right, titles, stem):
+    # Zone 1 is at the bottom left in the course diagram.
+    grids = [zones(team).to_numpy().reshape(5, 5)[::-1] for team in (left, right)]
+    maximum = max(grid.max() for grid in grids)
+    fig, axes = plt.subplots(1, 2, figsize=(8, 4.25))
+    fig.subplots_adjust(left=.02, right=.91, top=.875, bottom=.09, wspace=.09)
+
+    for ax, grid, title, team in zip(axes, grids, titles, (left, right)):
+        assert grid.sum() == len(team)
+        im = ax.imshow(grid, cmap="PuBuGn", vmin=0, vmax=maximum, interpolation="none")
+        ax.set_title(f"{title} ($n={len(team)}$)", fontsize=13, pad=8)
+        ax.set_xticks(np.arange(.5, 4.5))
+        ax.set_yticks(np.arange(.5, 4.5))
+        ax.tick_params(length=0, labelbottom=False, labelleft=False)
+        ax.grid(color="0.65", linewidth=.45)
+
+        for i, j in np.ndindex(grid.shape):
+            n = grid[i, j]
+            dark = n / maximum >= .58
+            ax.text(j-.43, i-.41, str(21 - 5*i + j), va="top", fontsize=9,
+                    color="white" if dark else "0.28")
+            ax.text(j, i+.04, str(n), ha="center", va="center", fontsize=16,
+                    color="white" if dark else ("black" if n else "0.48"))
+
+    scale = fig.add_axes([.932, .09, .019, .785])
+    fig.colorbar(im, cax=scale, ticks=range(maximum+1))
+    fig.text(.465, .015, r"Bangladesh attacks $\uparrow$", ha="center", fontsize=11)
+    path = figures / (stem + ".png")
+    fig.savefig(path, dpi=300, facecolor="white")
     plt.close(fig)
-    display(Image(filename=str(file),width=770))
-maps(bd,nep,["Bangladesh entries","Nepal entries"],"entries")
-maps(against,won,["Bangladesh fouls conceded","Bangladesh fouls won"],"fouls")
-maps(pick(C,"BD"),pick(C,"OPP"),["Bangladesh throws","Nepal throws"],"throws")
+    display(Image(filename=str(path), width=770))
+
+with plt.rc_context({"font.family": "STIXGeneral", "mathtext.fontset": "stix", "axes.linewidth": .6}):
+    maps(bd, nep, ["(a) Bangladesh entries", "(b) Nepal entries"], "entries")
+    maps(against, won, ["(a) Bangladesh fouls", "(b) Nepal fouls"], "fouls")
+    maps(pick(C, "BD"), pick(C, "OPP"), ["(a) Bangladesh throw-ins", "(b) Nepal throw-ins"], "throws")
 # %% md
 ## 5. Involvement per 90 minutes (Q5)
 A and C include the person delivering and any identified target. B includes fouler and player fouled. A player counts at most once per task event. The two teams can use the same shirt number. Unresolved shirts get no credit. Zero means no identified involvement.
@@ -233,6 +254,8 @@ display(rates(C[~C.check],"team","retained_5s","yes"))
 [Faculty video](https://www.youtube.com/watch?v=y6rqQDua9Oo) is the sole source of footage. First-half play ends around [43:05](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2581s). Play resumes around [58:57](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3533s). The last playing sequence ends around [1:48:13](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=6488s). Added-time boards show +2 and +4. The first-half clock freezes at 45:00. The returning second-half clock lags elapsed time by roughly 105 seconds. Use video timestamps to find incidents. Each link starts four seconds early. The picture jumps at 59:19, freezes before signal loss around 1:15:39–1:16:08 and 1:19:11–1:19:23, and resets the clock after 89:59. No extra events are inferred from these gaps. The roster and nominal minutes come from the original preparation. All revised event decisions use the assigned recording, including its commentary.
 
 The five review slots split at match minutes 20, 40, 60 and 80. Review the marked boundary with both adjacent members. Also check the throw at video 93:52 near elapsed minute 80. The display reads 78:10. Filter on **check** for uncertain inclusions. Student sign-off remains pending.
+
+A51 now records the [chip at 76:08](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5506s). A runner breaks into the area, but Bangladesh intercept near the arc. We flagged the intended depth as uncertain and excluded the [later carry](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5518s). The review used the assigned recording only. At C27 and C40 the first contact is identifiable in A30 and A55, but the intended target among the group of players is unclear.
 # %%
 feeds = {"TS":"y6rqQDua9Oo"}
 def clip(note):
