@@ -1,0 +1,18 @@
+half,video_start,video_end_exclusive,method,samples,gaps,notes
+1,00:00:00,00:06:40,1 frame per second,400,Black picture 00:03:53.40 to 00:03:54.10,Match clock starts at 04:17. A4 goes towards the crowd. Nepal keeper has the ball by five seconds in C1.
+1,00:06:40,00:13:20,1 frame per second,400,,Nepal hold the ball before C3. One release. The Bangladesh free kick that hits the bar is a shot.
+1,00:13:20,00:20:00,1 frame per second,400,Replay hides part of A12,A9 and the replay describe the first goal. Checked the restart following B8 and the release of C9.
+1,00:20:00,00:26:40,1 frame per second,400,Brief picture loss around 00:24:39,Checked the receiver for A14 and the short corner before A19.
+1,00:26:40,00:33:20,1 frame per second,400,,The slide at 00:29:31 prevents a cross. Kept the next throw as A21 and C18. A22 leads to the third goal.
+1,00:33:20,00:40:00,1 frame per second,400,,Offside around 00:36:27 and a shot around 00:37:47. Checked A23 against commentary.
+1,00:40:00,00:43:05,1 frame per second,185,Match display stops at 45:00,Two minutes shown. Direct shot into wall around 00:42:16. No clear foul given on final appeal.
+interval,00:43:05,00:58:57,1 frame per second,952,Stadium and signal screens,No live play seen between the end of the first half and the restart.
+2,00:58:57,01:05:00,1 frame per second,363,Jump at 00:59:19. Display returns late.,Checked A27 and the two Bangladesh throws C26 and C27.
+2,01:05:00,01:11:40,1 frame per second,400,Several replays,Cross A30 precedes the scramble at 01:06:39. No separate outside pass. Goal at 54:30 follows a pass from inside.
+2,01:11:40,01:20:00,1 frame per second,500,Freezes and signal loss near 01:15:39 to 01:16:08 and 01:19:11 to 01:19:23,Offside before A38. Checked the long free kick and header.
+2,01:20:00,01:26:40,1 frame per second,400,Substitution hides likely C35,Checked the header from A40 and the replay of A44. Bista plays the ball at 01:25:36 after a pass from Tamang.
+2,01:26:40,01:33:20,1 frame per second,400,,A47 and A49 checked against commentary. Shot around 01:29:02. Later carry after A49 excluded.
+2,01:33:20,01:40:00,1 frame per second,400,,One release for C40. No clear evidence of the card decision for B20.
+2,01:40:00,01:45:42,1 frame per second,342,,B21 replay counted once. Long shot near 01:45:15 excluded.
+2,01:45:42,01:48:13,1 frame per second,151,Clock resets after 89:59,Four minutes shown. Checked A57 with its replay and the last two Bangladesh crosses.
+post-match,01:48:13,01:52:50,1 frame per second,277,,Players and fans followed by the closing screen. No further live play observed.

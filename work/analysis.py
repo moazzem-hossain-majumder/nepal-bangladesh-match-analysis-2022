@@ -4,7 +4,7 @@
 
 Keep `Group8.xlsx` beside this notebook. Run all cells in Python 3.10+ with pandas, numpy, matplotlib and IPython. The reader uses Python's standard library for XLSX data. The figures display here and save into `figures/` at print resolution. The report is a fixed snapshot. Repeat the analysis after any edits.
 
-**Coverage.** The faculty video opens at match time 04:17. No events are inferred for the missing opening. The three sheets cover the available play only. Five AI labels denote proposed review intervals and do not identify students. The earlier frame review used 1.5-second sampling and closer checks of selected plays. Rapid restarts and cuts can hide events.
+**Coverage.** The faculty video opens at match time 04:17. No events are inferred for the missing opening. The three sheets cover the available play only. Five AI labels denote proposed review intervals and do not identify students. The latest AI review sampled one frame per second across all 1:52:50, including the interval and post-match footage. Selected plays were checked at shorter intervals with replays and commentary from the same recording. Quick actions can fall between samples.
 
 # %% md
 ## 1. Read the combined template and check the data
@@ -144,7 +144,7 @@ for zone in (1, 6):
 display(A[A.outcome.eq("success")][["event_id","team","match_time","zone","pass_type","passer_name","receiver_name"]])
 # %% md
 ## 3. Throw-ins (Q4)
-A throw beyond approximately 15 m or into the box is long. Retention includes a foul won or the ball leaving play off a defender. A throw into a crowd may win a corner despite an uncertain first touch. For C33 (65:33) the five-second check falls during the header after A42. We left retention blank. The first touch on the cross still counts in A.
+A throw beyond approximately 15 m or into the box is long. Retention includes a foul won or the ball leaving play off a defender. A throw into a crowd may win a corner despite an uncertain first touch. For C33 (65:33) the five-second check falls during the header after A40. We left retention blank. The first touch on the cross still counts in A.
 # %%
 display(rates(C,"team","retained_5s","yes"))
 display(rates(C,["team","length"],"retained_5s","yes"))
@@ -201,7 +201,7 @@ with plt.rc_context({"font.family": "STIXGeneral", "mathtext.fontset": "stix", "
 ## 5. Involvement per 90 minutes (Q5)
 A and C include the person delivering and any identified target. B includes fouler and player fouled. A player counts at most once per task event. The two teams can use the same shirt number. Unresolved shirts get no credit. Zero means no identified involvement.
 
-The [11v11 match sheet](https://www.11v11.com/matches/nepal-v-bangladesh-27-september-2022-376884/) supplies substitution minutes. A change at the interval gives both players 45 minutes. The rate is count × 90 / minutes. Compare short appearances with caution.
+The [11v11 match sheet](https://www.11v11.com/matches/nepal-v-bangladesh-27-september-2022-376884/) supplies substitution minutes. A change at the interval gives both players 45 minutes. The rate is count × 90 / minutes. The only recorded entry for Chaudhary and Dangi is provisional. We also show the players whose results change if the flagged rows are left out.
 # %%
 roster = P.set_index(["team","shirt_no"])
 roles = {"A":["passer","receiver"],"B":["fouler","fouled"],"C":["thrower","receiver"]}
@@ -228,11 +228,17 @@ for k in tasks:
     players[k+"/90"] = (90*players[k]/players.minutes_played).round(2)
 players = players[["name","position","minutes_played","A","A/90","B","B/90","C","C/90"]]
 display(players)
+open_rows = {(k, int(i)) for k,d in tasks.items() for i in d.loc[d.check,"event_id"]}
+affected = credit[credit.apply(lambda r:(r.task,r.id) in open_rows,axis=1)]
+for (team,no,k),group in affected.groupby(["team","shirt_no","task"]):
+    p = players.loc[(team,no)]
+    clear = int(p[k]) - group.id.nunique()
+    print(f"{p['name']} ({k}) without provisional rows: {clear} in {p.minutes_played} min, {90*clear/p.minutes_played:.2f} per 90")
 display(credit.groupby(by_player+["role"]).size().unstack(fill_value=0).join(roster.name))
 display(pd.DataFrame({k:d.groupby("team").actor.apply(lambda x:f"{sum(x!='unknown')}/{len(x)}") for k,d in tasks.items()}).rename_axis("Identified actors"))
 # %% md
 ## 6. Differences by half (Q6) and sensitivity
-Counts include added time. The clock in the T Sports feed appears late after half-time. Early estimates can overlap with subsequent displayed times. Use the half and source video timestamp for ordering. The last table removes all events flagged for uncertain inclusion, leaving unresolved identities and outcomes separate.
+Counts include added time. The clock in the T Sports feed appears late after half-time. Early estimates can overlap with subsequent displayed times. Use the half and source video timestamp for ordering. The last three tables exclude provisional entries and throws. A missing shirt number or an unclear first touch alone does not exclude a play.
 # %%
 half = pd.concat({"entries":A.groupby(["team","half"]).size(),
                   "success":A.outcome.eq("success").groupby([A.team,A.half]).sum(),
@@ -251,11 +257,13 @@ display(rates(A[~A.check],"team","outcome","success"))
 display(rates(C[~C.check],"team","retained_5s","yes"))
 # %% md
 ## 7. Evidence and review links
-[Faculty video](https://www.youtube.com/watch?v=y6rqQDua9Oo) is the sole source of footage. First-half play ends around [43:05](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2581s). Play resumes around [58:57](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3533s). The last playing sequence ends around [1:48:13](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=6488s). Added-time boards show +2 and +4. The first-half clock freezes at 45:00. The returning second-half clock lags elapsed time by roughly 105 seconds. Use video timestamps to find incidents. Each link starts four seconds early. The picture jumps at 59:19, freezes before signal loss around 1:15:39–1:16:08 and 1:19:11–1:19:23, and resets the clock after 89:59. No extra events are inferred from these gaps. The roster and nominal minutes come from the original preparation. All revised event decisions use the assigned recording, including its commentary.
+[Faculty video](https://www.youtube.com/watch?v=y6rqQDua9Oo) is the sole source of footage. First-half play ends around [43:05](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=2581s). Play resumes around [58:57](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3533s). The last playing sequence ends around [1:48:13](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=6488s). Added-time boards show +2 and +4. The first-half clock freezes at 45:00. The returning second-half clock lags elapsed time by roughly 105 seconds. Use video timestamps to find incidents. The table links start four seconds early. The picture jumps at 59:19, freezes before signal loss around 1:15:39–1:16:08 and 1:19:11–1:19:23, and resets the clock after 89:59. No extra events are inferred from these gaps. The roster and nominal minutes come from the original preparation. All revised event decisions use the assigned recording, including its commentary.
 
 The five review slots split at match minutes 20, 40, 60 and 80. Review the marked boundary with both adjacent members. Also check the throw at video 93:52 near elapsed minute 80. The display reads 78:10. Filter on **check** for uncertain inclusions. Student sign-off remains pending.
 
-A51 now records the [chip at 76:08](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5506s). A runner breaks into the area, but Bangladesh intercept near the arc. We flagged the intended depth as uncertain and excluded the [later carry](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=5518s). The review used the assigned recording only. At C27 and C40 the first contact is identifiable in A30 and A55, but the intended target among the group of players is unclear.
+The long throw at [08:09](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=227s) counts in A4 and C1. The screen goes black during the first challenge, so A4 has no recorded result. We removed the supposed [Bangladesh cross](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=1766s) stopped by a tackle and the [scramble at 50:57](https://www.youtube.com/watch?v=y6rqQDua9Oo&t=3994s) inside the box. Event numbers follow the revised workbook.
+
+For A27, A38 and A49 the delivery falls short and its target is uncertain. A45 could be a shot. A57 could be a tackle that sent the ball to the keeper. A substitution hides C35. The table below flags all six and the shared C7 handover. C27 and C40 have identifiable first contacts in A29 and A53. The throwers’ intended targets in the crowd remain unclear.
 # %%
 feeds = {"TS":"y6rqQDua9Oo"}
 def clip(note):

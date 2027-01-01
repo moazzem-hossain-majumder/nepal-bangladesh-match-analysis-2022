@@ -1,5 +1,7 @@
 # Group 8 | Corrections after the second review
 
+> Historical review at `6b3a3ac`. For current totals and event numbers see the [full recording review](full-recording.md) and [ID map](event-map.csv). The comparisons below use the old workbook.
+
 **22 workbook rows changed from commit `29abf35`.** Eight changes were in box entries, six in fouls and eight in throws. The totals remain 60 entries, 21 fouls and 42 throws. A51 now covers a different action. The carry has been removed and the earlier chip is marked for review.
 
 The [report](../outputs/Group8-01a2b79f/Group8_report.pdf), [workbook](../outputs/Group8-01a2b79f/Group8.xlsx), [notebook](../outputs/Group8-01a2b79f/Group8_analysis.ipynb), figures, [ZIP](../outputs/Group8_files.zip) and [member checklist](../outputs/Member1_review.html) use the revised rows. Use the [event map](event-map.csv) for earlier IDs. The old A52 has been removed. IND-102 is the source of the new A51.

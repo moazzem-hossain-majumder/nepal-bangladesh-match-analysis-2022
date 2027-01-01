@@ -9,50 +9,50 @@
 6   BD     2      60:41    25       12   long
 7  OPP     2      67:22     1  unknown   long
 8  OPP     2      82:08     1        2   long
-                 A  B  C
+                A  B  C
 tagger_id team
-AI-G8-M1  BD     5  5  3
-          OPP    4  3  3
-AI-G8-M2  BD     7  2  7
-          OPP    7  0  8
-AI-G8-M3  BD     5  3  6
-          OPP   10  4  3
-AI-G8-M4  BD     9  1  3
-          OPP    6  1  5
-AI-G8-M5  BD     3  2  2
-          OPP    4  0  2
+AI-G8-M1  BD    5  5  3
+          OPP   4  3  3
+AI-G8-M2  BD    6  2  7
+          OPP   7  0  8
+AI-G8-M3  BD    5  3  6
+          OPP   9  4  3
+AI-G8-M4  BD    9  1  3
+          OPP   6  1  5
+AI-G8-M5  BD    3  2  2
+          OPP   5  0  2
       total  known  positive  unresolved  observed %  min %  max %
 team
-BD       29     25         4           4        16.0   13.8   27.6
+BD       28     24         4           4        16.7   14.3   28.6
 OPP      31     29         6           2        20.7   19.4   25.8
                    total  known  positive  unresolved  observed %  min %  \
 team pass_type
-BD   cross            17     17         2           0        11.8   11.8
+BD   cross            16     16         2           0        12.5   12.5
      free kick         1      0         0           1         NaN    0.0
      ground pass       1      1         1           0       100.0  100.0
      lofted pass       3      3         0           0         0.0    0.0
      through ball      1      1         0           0         0.0    0.0
      throw-in          6      3         1           3        33.3   16.7
 OPP  corner            4      4         0           0         0.0    0.0
-     cross             9      9         1           0        11.1   11.1
+     cross             9      8         1           1        12.5   11.1
      free kick         7      6         2           1        33.3   28.6
      lofted pass       6      6         2           0        33.3   33.3
-     through ball      2      1         0           1         0.0    0.0
+     through ball      2      2         0           0         0.0    0.0
      throw-in          3      3         1           0        33.3   33.3
 
                    max %
 team pass_type
-BD   cross          11.8
+BD   cross          12.5
      free kick     100.0
      ground pass   100.0
      lofted pass     0.0
      through ball    0.0
      throw-in       66.7
 OPP  corner          0.0
-     cross          11.1
+     cross          22.2
      free kick      42.9
      lofted pass    33.3
-     through ball   50.0
+     through ball    0.0
      throw-in       33.3
       total  known  positive  unresolved  observed %  min %  max %
 zone
@@ -60,7 +60,7 @@ zone
 16        6      6         0           0         0.0    0.0    0.0
 19        3      3         1           0        33.3   33.3   33.3
 20        7      5         0           2         0.0    0.0   28.6
-21        7      6         2           1        33.3   28.6   42.9
+21        6      5         2           1        40.0   33.3   50.0
 25        5      4         1           1        25.0   20.0   40.0
 pass_type  cross  free kick  ground pass  lofted pass  through ball  throw-in  \
 zone
@@ -68,9 +68,9 @@ zone
 16             5          0            0            1             0         0
 19             0          0            1            1             1         0
 20             5          1            0            0             0         1
-21             3          0            0            0             0         4
+21             2          0            0            0             0         4
 25             4          0            0            0             0         1
-All           17          1            1            3             1         6
+All           16          1            1            3             1         6
 
 pass_type  All
 zone
@@ -78,9 +78,9 @@ zone
 16           6
 19           3
 20           7
-21           7
+21           6
 25           5
-All         29
+All         28
 foul_type  holding / shirt pull  other  push  trip  All
 team
 BD                            0      4     2     7   13
@@ -99,9 +99,9 @@ zone
 1                10            1       0
 5                 6            0       0
 6                 1            0       0
-7                 2            0       0
+7                 1            0       0
 8                 3            2       0
-9                 1            1       0
+9                 2            1       0
 10                1            1       0
 11                0            0       1
 12                2            2       0
@@ -113,32 +113,32 @@ zone
 18                1            0       2
 19                0            1       0
 20                0            3       1
-Shared zones [1, 8, 9, 10, 12, 13, 16] cover 20 of 31 (64.5%)
-B6 and A9 in zone 1: 20 of 31 Nepal entries overlap
-B6 and A9 in zone 6: 12 of 31 Nepal entries overlap
+Shared zones [1, 8, 9, 10, 12, 13, 16] cover 21 of 31 (67.7%)
+B6 and A9 in zone 1: 21 of 31 Nepal entries overlap
+B6 and A9 in zone 6: 13 of 31 Nepal entries overlap
     event_id team match_time  zone    pass_type         passer_name  \
 8          9  OPP      17:42     1    free kick  Bimal Gharti Magar
 10        11  OPP      23:01    13  lofted pass                 NaN
 13        14   BD      25:33    19  ground pass                 NaN
 14        15  OPP      26:05     7  lofted pass                 NaN
-22        23  OPP      37:33    10    free kick          Bishal Rai
-29        30   BD      48:57    21     throw-in    Bishwanath Ghosh
-41        42   BD      65:36    21        cross                 NaN
-45        46   BD      68:45    25        cross       Rakib Hossain
-49        50  OPP      75:41     6        cross                 NaN
-54        55  OPP      82:08     1     throw-in    Dinesh Rajbanshi
+21        22  OPP      37:33    10    free kick          Bishal Rai
+28        29   BD      48:57    21     throw-in    Bishwanath Ghosh
+39        40   BD      65:36    21        cross                 NaN
+43        44   BD      68:45    25        cross       Rakib Hossain
+47        48  OPP      75:41     6        cross                 NaN
+52        53  OPP      82:08     1     throw-in    Dinesh Rajbanshi
 
-    receiver_name
-8     Anjan Bista
-10    Anjan Bista
-13  Rakib Hossain
-14            NaN
-22    Anjan Bista
-29  Rakib Hossain
-41            NaN
-45            NaN
-49    Anjan Bista
-54   Ritik Khadka
+     receiver_name
+8      Anjan Bista
+10     Anjan Bista
+13  Sazzad Hossain
+14             NaN
+21     Anjan Bista
+28   Rakib Hossain
+39             NaN
+43  Sazzad Hossain
+47     Anjan Bista
+52    Ritik Khadka
       total  known  positive  unresolved  observed %  min %  max %
 team
 BD       21     17        11           4        64.7   52.4   71.4
@@ -249,20 +249,20 @@ team shirt_no
 BD   1               Anisur Rahman       GK              90  0   0.00  0
      2                  Rahmat Mia       FB              90  5   5.00  1
      5                Tutul Badsha       CB              60  0   0.00  2
-     6                Jamal Bhuyan       DM              90  1   1.00  0
+     6                Jamal Bhuyan       DM              90  2   2.00  0
      8                 Biplu Ahmed       CM              72  0   0.00  1
      9                  Matin Miah        W              60  0   0.00  0
      10             Hemanta Biswas       AM              81  0   0.00  3
-     11              Rakib Hossain        W              90  5   5.00  3
+     11              Rakib Hossain        W              90  6   6.00  3
      12           Bishwanath Ghosh       FB              90  4   4.00  3
-     15             Sazzad Hossain       ST              81  0   0.00  0
+     15             Sazzad Hossain       ST              81  2   2.22  0
      18              Rimon Hossain       FB              45  0   0.00  0
      3               Yeasin Arafat       FB              45  0   0.00  0
      14                 Tariq Kazi       CB              30  0   0.00  0
      19           Mohammad Ibrahim        W              30  0   0.00  1
      20                 Sumon Reza       ST              18  0   0.00  0
      13        Atiqur Rahman Fahad       CM               9  0   0.00  0
-     17               Foysal Fahim        W               9  0   0.00  1
+     17               Foysal Fahim        W               9  1  10.00  1
 OPP  16             Kiran Chemjong       GK              90  0   0.00  0
      2            Dinesh Rajbanshi       FB              90  3   3.00  0
      4               Ananta Tamang       CB              90  2   2.00  0
@@ -270,13 +270,13 @@ OPP  16             Kiran Chemjong       GK              90  0   0.00  0
      8                  Bishal Rai       AM              64  2   2.81  0
      10         Bimal Gharti Magar       ST              84  2   2.14  4
      12          Sesehang Angdembe       CM              84  0   0.00  1
-     13                 Tej Tamang       CM              90  0   0.00  4
-     14                Anjan Bista       ST              90  4   4.00  3
+     13                 Tej Tamang       CM              90  1   1.00  4
+     14                Anjan Bista       ST              90  5   5.00  3
      15             Sujal Shrestha        W              64  0   0.00  1
      32                Rohit Chand       CB              90  0   0.00  0
-     21               Manish Dangi        W              26  0   0.00  0
+     21               Manish Dangi        W              26  1   3.46  0
      24          Suraj Jeu Thakuri       CM              26  0   0.00  0
-     11          Aashish Chaudhary       ST               6  0   0.00  0
+     11          Aashish Chaudhary       ST               6  1  15.00  0
      17               Ritik Khadka        W               6  1  15.00  0
 
                 B/90   C   C/90
@@ -313,18 +313,24 @@ OPP  16         0.00   0   0.00
      24         0.00   0   0.00
      11         0.00   0   0.00
      17         0.00   0   0.00
+Ananta Tamang (A) without provisional rows: 1 in 90 min, 1.00 per 90
+Aashish Chaudhary (A) without provisional rows: 0 in 6 min, 0.00 per 90
+Tej Tamang (A) without provisional rows: 0 in 90 min, 0.00 per 90
+Anjan Bista (A) without provisional rows: 4 in 90 min, 4.00 per 90
+Manish Dangi (A) without provisional rows: 0 in 26 min, 0.00 per 90
                fouled  fouler  passer  receiver  thrower                name
 team shirt_no
 BD   1              0       0       0         1        0       Anisur Rahman
      2              0       1       5         1       10          Rahmat Mia
      5              0       2       0         0        0        Tutul Badsha
-     6              0       0       1         1        0        Jamal Bhuyan
+     6              0       0       2         1        0        Jamal Bhuyan
      8              1       0       0         0        0         Biplu Ahmed
      10             2       1       0         0        0      Hemanta Biswas
-     11             1       2       3         2        0       Rakib Hossain
+     11             1       2       5         1        0       Rakib Hossain
      12             0       3       4         0        4    Bishwanath Ghosh
      14             0       0       0         0        1          Tariq Kazi
-     17             0       1       0         0        0        Foysal Fahim
+     15             0       0       0         2        0      Sazzad Hossain
+     17             0       1       1         0        0        Foysal Fahim
      18             0       0       0         0        3       Rimon Hossain
      19             1       0       0         0        0    Mohammad Ibrahim
 OPP  2              0       0       3         0        7    Dinesh Rajbanshi
@@ -332,18 +338,20 @@ OPP  2              0       0       3         0        7    Dinesh Rajbanshi
      6              1       1       0         0        4         Suman Aryal
      8              0       0       2         1        0          Bishal Rai
      10             4       0       2         2        0  Bimal Gharti Magar
+     11             0       0       1         0        0   Aashish Chaudhary
      12             0       1       0         1        0   Sesehang Angdembe
-     13             3       1       0         1        0          Tej Tamang
-     14             3       0       0         4        0         Anjan Bista
+     13             3       1       1         1        0          Tej Tamang
+     14             3       0       1         4        0         Anjan Bista
      15             1       0       0         0        0      Sujal Shrestha
      17             0       0       0         1        0        Ritik Khadka
+     21             0       0       0         1        0        Manish Dangi
                        A      B      C
 Identified actors
-BD                 13/29  10/13  18/21
-OPP                 9/31    3/8  11/21
+BD                 17/28  10/13  18/21
+OPP                12/31    3/8  11/21
            entries  success  known A  fouls committed  throws  long  kept  \
 team half
-BD   1          14        1       11                7      11     8     7
+BD   1          13        1       10                7      11     8     7
      2          15        3       14                6      10     9     4
 OPP  1          11        4       10                7      12     6     8
      2          20        2       19                1       9     4     4
@@ -356,7 +364,7 @@ OPP  1          11
      2           7
 pass_type  corner  cross  free kick  ground pass  lofted pass  through ball  \
 team half
-BD   1          0      6          1            1            1             1
+BD   1          0      5          1            1            1             1
      2          0     11          0            0            2             0
 OPP  1          0      3          5            0            2             0
      2          4      6          2            0            4             2
@@ -369,16 +377,16 @@ OPP  1            1
      2            2
         all  without flagged
   team
-A BD     29               28
-  OPP    31               27
+A BD     28               28
+  OPP    31               26
 B BD     13               13
   OPP     8                8
 C BD     21               21
   OPP    21               20
       total  known  positive  unresolved  observed %  min %  max %
 team
-BD       28     25         4           3        16.0   14.3   25.0
-OPP      27     26         6           1        23.1   22.2   25.9
+BD       28     24         4           4        16.7   14.3   28.6
+OPP      26     24         6           2        25.0   23.1   30.8
       total  known  positive  unresolved  observed %  min %  max %
 team
 BD       21     17        11           4        64.7   52.4   71.4

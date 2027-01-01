@@ -16,12 +16,12 @@ const guides=[
 'Check event. flags uncertain inclusion. Blank results are unresolved. Unknown shirts have no assigned names.',
 'Positions are match role estimates. Minutes use reported substitutions on a 90-minute basis, with 45 for half-time.',
 'TS    https://www.youtube.com/watch?v=y6rqQDua9Oo',
-'Only the faculty video supplies event footage. Prior roster metadata supplies names and minutes.',
+'Faculty video only. AI review sampled each second and checked close calls with extra frames and commentary.',
 'Line-ups and minutes    https://www.11v11.com/matches/nepal-v-bangladesh-27-september-2022-376884/',
 'Coverage gaps    Cut at 59:19 and frozen feeds around 75:39–76:08 and 79:11–79:23 (video time).',
 'Added time    The clock resets after 89:59. Late times are estimates. Check C38 near elapsed 80:00.',
-'Cross-task links    Nine throws also qualify as entry attempts. See the notebook for the paired rows.',
-'Visible shirts take priority, including Rahmat 2 and Arafat 3. See notebook for the revision log and review links.'
+'Totals    59 entries, 21 fouls and 42 throws. Nine throws also count as entries, giving 113 separate plays.',
+'Provisional rows    A27, A38, A45, A49, A57 and C35. A4 counts as an entry. Its first touch is unclear.'
 ];
 const read=wb.worksheets.getItem('README');
 const add=read.getRange('A18:A'+(17+guides.length));
@@ -43,7 +43,7 @@ for(const [name,key,width,vals] of [
  console.log(name,JSON.stringify(info));
  body.values=data[key];
  body.format.font={name:'Calibri',size:10,color:'#172F42',italic:false,bold:false};
- body.format.verticalAlignment='center';body.format.rowHeight=p?21:56;
+ body.format.verticalAlignment='center';body.format.rowHeight=p?21:60;
  body.format.fill='#FFFFFF';
  for(let i=2;i<=end;i+=2)sh.getRange('A'+i+':'+last+i).format.fill='#F0F6FA';
  width.forEach((w,i)=>{const col=sh.getRangeByIndexes(0,i,end,1);col.format.columnWidth=w;});

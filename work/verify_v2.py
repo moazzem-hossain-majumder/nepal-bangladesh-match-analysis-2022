@@ -23,29 +23,29 @@ for name,k in zip(['Players','A_BoxEntries','B_Fouls','C_ThrowIns'],['Players','
   for j,v in enumerate(expected):
    found=frame.iat[i,j]
    assert (pd.isna(found) if v==None else found==v),(k,i,j,v,found)
-assert [(k,r[0]) for k in 'ABC' for r in data[k] if 'Check event.' in r[-1]]==[('A',4),('A',28),('A',32),('A',40),('A',51),('C',35)]
+assert [(k,r[0]) for k in 'ABC' for r in data[k] if 'Check event.' in r[-1]]==[('A',27),('A',38),('A',45),('A',49),('A',57),('C',35)]
 assert not B.note.str.contains('TS 65:12').any()
 assert len(A[A.outcome.isna()])==6
 assert C.retained_5s.isna().sum()==7
 assert C[C.boundary=='yes'].event_id.tolist()==[7]
 assert not A.boundary.eq('yes').any() and not B.boundary.eq('yes').any()
-assert (len(A),len(B),len(C),len(paired))==(60,21,42,9)
-assert [d.groupby('team').size().tolist() for d in tasks.values()]==[[29,31],[13,8],[21,21]]
+assert (len(A),len(B),len(C),len(paired))==(59,21,42,9)
+assert [d.groupby('team').size().tolist() for d in tasks.values()]==[[28,31],[13,8],[21,21]]
 assert A.outcome.eq('success').groupby(A.team).sum().tolist()==[4,6]
 assert C.retained_5s.eq('yes').groupby(C.team).sum().tolist()==[11,12]
 assert C.retained_5s.groupby(C.team).count().tolist()==[17,18]
 assert C.length.eq('long').groupby(C.team).sum().tolist()==[17,10]
 assert C.loc[C.event_id.eq(7),'length'].item()=='long'
-assert len(A)+len(B)+len(C)-len(paired)==114
-assert [int(df.actor.ne('unknown').sum()) for df in (A,B,C)]==[22,13,29]
-assert [len(t[~t.check]) for t in (A,B,C)]==[55,21,41]
+assert len(A)+len(B)+len(C)-len(paired)==113
+assert [int(df.actor.ne('unknown').sum()) for df in (A,B,C)]==[29,13,29]
+assert [len(t[~t.check]) for t in (A,B,C)]==[54,21,41]
 crosses=A[(A.team=='BD') & (A.pass_type=='cross')]
-assert len(crosses)==17 and crosses.outcome.eq('success').sum()==2
-assert A[A.team=='OPP'].zone.isin(B[B.team=='BD'].zone).sum()==20
+assert len(crosses)==16 and crosses.outcome.eq('success').sum()==2
+assert A[A.team=='OPP'].zone.isin(B[B.team=='BD'].zone).sum()==21
 assert B.set_index('event_id').loc[[5,16,17,18],'fouled_no'].tolist()==[10,13,6,10]
 assert B.set_index('event_id').loc[[16,17,18],'fouler_no'].tolist()==[11,11,12]
 assert B.loc[B.event_id.eq(19),'match_time'].item()=='68:14'
-assert A.loc[A.event_id.eq(51),'match_time'].item()=='76:08'
+assert A.loc[A.event_id.eq(49),'match_time'].item()=='76:08'
 assert C.loc[C.event_id.eq(33),'match_time'].item()=='65:33'
 assert C.loc[C.event_id.eq(33),'retained_5s'].isna().all()
 assert C.set_index('event_id').loc[[37,41],'thrower_no'].tolist()==[6,14]
@@ -53,10 +53,36 @@ assert C.loc[C.event_id.eq(39),'receiver_no'].item()==2
 for frame,col in [(A,'outcome'),(B,'fouled_position'),(B,'card'),(C,'length'),(C,'retained_5s')]:
  assert frame.loc[frame[col].isna(),'note'].str.contains('unclear',case=False).all()
 
+# Recheck the old flags, cross-references and decisions at the original video times.
+for k,df in tasks.items():
+ assert df.event_id.tolist()==list(range(1,len(df)+1))
+ times=[60*int(m)+int(s) for m,s in df.note.str.extract(r'^TS (\d+):(\d{2})').values]
+ assert times==sorted(set(times))
+entries=A.set_index('event_id')
+throws=C.set_index('event_id')
+assert not entries.at[4,'check'] and pd.isna(entries.at[4,'outcome'])
+assert throws.at[1,'retained_5s']=='no' and pd.isna(throws.at[35,'length']) and pd.isna(throws.at[35,'retained_5s'])
+assert A.loc[A.outcome.isna(),'event_id'].tolist()==[4,7,12,24,30,37]
+assert entries.loc[[14,44,57],'receiver_no'].tolist()==[15,15,21]
+assert entries.loc[[19,23,45,47,49,57,58],'passer_no'].tolist()==[6,11,14,11,13,11,17]
+assert entries.loc[[30,45,57],'match_time'].tolist()==['50:48','69:54','90+0:37']
+assert entries.loc[[27,38,45,49,57],'outcome'].eq('fail').all()
+assert A[~A.check].groupby('team').outcome.count().tolist()==[24,24]
+assert A[~A.check].groupby('team').size().tolist()==[28,26]
+for c,a in [(1,4),(27,29),(33,40),(39,52),(40,53)]:
+ assert f'A{a}' in throws.at[c,'note']
+nepal=A[A.team=='OPP']
+conceded=B[B.team=='BD']
+assert nepal.zone.mask(nepal.event_id.eq(9),6).isin(conceded.zone.mask(conceded.event_id.eq(6),6)).sum()==13
+
 # Independently compare each player's involvements to the printed row.
 with pymupdf.open('Group8_report.pdf') as pdf:
  assert len(pdf)==4
  pages=[page.get_text() for page in pdf]
+ words=[' '.join(p.split()) for p in pages]
+ assert all(t in words[0] for t in ['122 rows describe 113 plays','4 of 24','6 of 29','2 / 16 (12.5%)'])
+ assert 'Rai (A22)' in words[1] and '13 of 31' in words[1]
+ assert '54 entries, 21 fouls and 41 throws' in words[3]
  assert all('M'+str(n) in pages[0] for n in range(1,6))
  for i,figfile in enumerate(figs):
   xref,=pdf[i].get_images()
@@ -81,10 +107,30 @@ with pymupdf.open('Group8_report.pdf') as pdf:
 mapping=list(csv.DictReader((w.parent/'review/event-map.csv').open()))
 current={k+str(r[0]):r[-1].split()[1] for k in 'ABC' for r in data[k]}
 live=[r for r in mapping if r['current_id']!='removed']
-assert len(live)==len(current)==123
+assert len(live)==len(current)==122
 assert {r['current_id'] for r in live}==set(current)
 for r in live:
  assert current[r['current_id']]=='%02d:%02d'%divmod(int(r['current_video_seconds']),60)
+old={r['id_6b3a3ac']:r['current_id'] for r in mapping if r['id_6b3a3ac'] not in ('','removed')}
+assert len(old)==123 and {k for k,v in old.items() if v=='removed'}=={'A21','A32'}
+assert [old[key] for key in ('A4','A28','A32','A40','A51','C35')]==['A4','A27','removed','A38','A49','C35']
+assert set(current)-set(old.values())=={'A57'}
+assert current['A57']=='106:21'
+coverage=list(csv.DictReader((w.parent/'review/coverage.csv').open(encoding='utf8')))
+elapsed=0
+for part in coverage:
+ def timestamp(s):
+  h,m,sec=map(int,s.split(':'))
+  return 3600*h+60*m+sec
+ assert timestamp(part['video_start'])==elapsed
+ elapsed+=int(part['samples'])
+ assert timestamp(part['video_end_exclusive'])==elapsed
+assert elapsed==6770
+log=(w/'reviewlog.md').read_text(encoding='utf8')
+assert log.count('&t=')==113
+for key,ts in current.items():
+ assert any(f'[{ts}]' in line and key in line.split('|')[3].strip().split(' + ') for line in log.splitlines())
+print('Checked the old flags, all video markers, coverage intervals and 113 review links')
 with ZipFile(source) as z:
  assert z.testzip()==None
  for path in z.namelist():

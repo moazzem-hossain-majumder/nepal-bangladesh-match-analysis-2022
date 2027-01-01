@@ -38,7 +38,7 @@ Treat these as navigation estimates. Record both elapsed video time and the broa
    ```
 
 4. Rewind at least five seconds before a doubtful event. Slow down or step through frames. Follow the ball to first contact, the five-second mark or the next restart as appropriate. Rewatch from before the cut if the camera switches. Count a replay only once, at the original play.
-5. Before opening the existing tags, do another focused sweep of touchline exits, free kicks, referee signals and balls played toward the area. The earlier review sampled frames at 1.5-second intervals. Quick restarts and short exchanges are especially easy to miss.
+5. Before opening the existing tags, do another focused sweep of touchline exits, free kicks, referee signals and balls played toward the area. The latest review sampled one frame per second across the full file and examined selected plays more closely. Quick restarts and short exchanges are especially easy to miss.
 
 ### What qualifies
 
@@ -59,7 +59,7 @@ Open these files only after saving your independent list.
 | File | Review action |
 |---|---|
 | [Group8.xlsx](outputs/Group8-01a2b79f/Group8.xlsx) | Compare Players, A_BoxEntries, B_Fouls and C_ThrowIns row by row. Column O contains the TS video position. Use task plus event ID, not the Excel row number. |
-| [Review log](work/reviewlog.md) and [Member 1 checklist](outputs/Member1_review.html) | Revisit earlier judgment calls. The checklist covers only Member 1 and one shared event. |
+| [Review log](work/reviewlog.md) and [Member 1 checklist](outputs/Member1_review.html) | Revisit earlier judgment calls in the [full recording review](review/full-recording.md) and use the [event map](review/event-map.csv) for previous IDs. The checklist covers only Member 1 and one shared event. |
 | [Executed notebook](outputs/Group8-01a2b79f/Group8_analysis.ipynb) | Section 7 links to the plays. Check sections 1–6 against your own counts. |
 | [Report](outputs/Group8-01a2b79f/Group8_report.pdf), [figures](outputs/Group8-01a2b79f/figures/) and [ZIP](outputs/Group8_files.zip) | Check every result, event reference, map and packaged copy. |
 | [Raw tags](work/coded.txt), [preparation](work/prepare.py), [prepared data](work/data.json) and [analysis](work/analysis.py) | Trace differences to their source. Check manual overrides, clock conversion, half, zone, team and player lookups. The prepared workbook can differ from the raw text. |
@@ -109,12 +109,12 @@ Recalculate from the workbook independently before comparing with these **baseli
 
 | Task | Bangladesh | Nepal | Total |
 |---|---:|---:|---:|
-| A | 29 | 31 | 60 |
+| A | 28 | 31 | 59 |
 | B committed | 13 | 8 | 21 |
 | C | 21 | 21 | 42 |
 
-- Check the nine shared throws individually. The current 123 task rows represent 114 distinct plays. A missing linked row changes task totals without necessarily adding another play.
-- Check success rates using known outcomes only. Six A outcomes and seven C outcomes are unresolved. Recompute percentages after changes. Compare original totals, confirmed corrections only, and the possible impact of unresolved cases separately.
+- Check the nine shared throws individually. The current 122 task rows represent 113 distinct plays. A missing linked row changes task totals without necessarily adding another play.
+- Reconcile the six provisional rows separately. Without them the workbook has 54 entries, 21 fouls and 41 throws. Check success rates using known outcomes only. Six A outcomes and seven C outcomes are unresolved. Recompute percentages after changes. Compare original totals, confirmed corrections only, and the possible impact of unresolved cases separately.
 - Check all 25 cells in each map, both halves, player credits and per-90 rates. Count each named player once per event within a task. Confirm the 990 player-minutes per team convention and the missing-opening limitation. Check that the four-page report answers Q1–Q6 and states that 00:00–04:17 is unavailable.
 - Inspect [the verifier](work/verify_v2.py) before running it in a disposable copy with the project dependencies. It executes notebook code and checks fixed baseline values. From the copy’s root run `cd work` followed by `python verify_v2.py`. A pass establishes file consistency only. If rerunning the notebook, use a copy because it writes figures.
 

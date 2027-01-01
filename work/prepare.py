@@ -44,7 +44,7 @@ D={k:[] for k in 'ABC'}
 def clock(t):return '%02d:%02d'%divmod(t,60)
 # A whole-second video marker can fall on the other side of a clock tick.
 # Prefer the broadcast reading at release in those cases.
-displayed = {944:1202, 1652:1909, 5509:4568}
+displayed = {944:1202, 1652:1909, 3989:3048, 5509:4568}
 for line in Path('coded.txt').read_text(encoding='utf8').strip().splitlines():
  src,code,z,a,r,k,o,desc=line.split(' ',7)
  v=int(src)

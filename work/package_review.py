@@ -20,7 +20,7 @@ for task in 'ABC':
 
 log = ['# Faculty video review', '',
        'The recording starts at match 04:17. The opening is unavailable. Times below use the current workbook. Video links start five seconds early.',
-       '', '[Audit decisions](../review/decisions.md) · [Previous IDs](../review/event-map.csv)', '',
+       '', '[Latest decisions](../review/full-recording.md) · [Coverage](../review/coverage.csv) · [Previous IDs](../review/event-map.csv)', '',
        'M1 covers 23 task rows across 21 plays. Watch video 00:00–15:43 and continue through 15:53 to check C7 with M2. M4 and M5 should also check C38 near elapsed minute 80.', '']
 rows = []
 previous = None
@@ -40,7 +40,7 @@ for (v, clock, team, zone, slot), ids in sorted(plays.items()):
         rows.append(f'<tr><td><input type="checkbox" aria-label="Reviewed {label}"></td>'
                     f'<td>{clock}</td><td><a target="_blank" href="{escape(link)}">{video} ↗</a></td>'
                     f'<td>{label}</td><td>{name}</td><td>{zone}</td><td contenteditable="true"></td></tr>')
-assert len(plays) == 114 and len(rows) == 22
+assert len(plays) == 113 and len(rows) == 22
 Path('reviewlog.md').write_text('\n'.join(log)+'\n', encoding='utf8')
 checklist.write_text(head+'<tbody>'+'\n'.join(rows)+'</tbody></table></html>\n', encoding='utf8')
 with ZipFile(out / 'Group8_files.zip', 'w', ZIP_DEFLATED) as archive:
